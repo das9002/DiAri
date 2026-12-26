@@ -1,20 +1,31 @@
 /* =========================================
-   ESSENCE - Perfumería de Lujo
-   Estilos CSS (correcciones puntuales aplicadas)
+   DiAri - Fragancias y Más
+   Paleta oficial de marca (estrategia de conversión):
+   - Espresso Profundo:  #2A2421 (confianza, lujo, legibilidad)
+   - Marfil Alabastro:   #F5F1EA (respiración editorial boutique)
+   - Terracota Imperial: #A85D44 (CTA principal, deseo, calidez)
+   - Arena Lino:         #D8CEC2 (cohesión táctil, bordes, fondos alternos)
    ========================================= */
 
 :root {
-    --color-primary: #1a1a1a;
-    --color-primary-dark: #0a0a0a;
-    --color-accent: #c5a059;
-    --color-accent-light: #e3cf9f;
-    --color-text: #333333;
-    --color-text-light: #666666;
-    --color-white: #ffffff;
-    --color-bg: #fafaf9;
-    --color-border: #e8e8e0;
-    --color-shadow: rgba(0, 0, 0, 0.04);
-    --transition: all 0.4s ease;
+    --color-primary: #2A2421;
+    --color-primary-dark: #1E1917;
+    --color-accent: #A85D44;
+    --color-accent-hover: #8E4B35;
+    --color-accent-light: #D49A83;
+    --color-accent-soft: #EFE3DC;
+    --color-ivory: #F5F1EA;
+    --color-sand: #D8CEC2;
+    --color-sand-soft: #ECE5DC;
+    --color-text: #3A322E;
+    --color-text-light: #6B5F57;
+    --color-white: #FFFFFF;
+    --color-bg: #F5F1EA;
+    --color-border: #D8CEC2;
+    --color-border-soft: #E6DFD5;
+    --color-shadow: rgba(42, 36, 33, 0.06);
+    --color-shadow-cta: rgba(168, 93, 68, 0.24);
+    --transition: all 0.35s ease;
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
 }
@@ -82,8 +93,9 @@ h1, h2, h3, h4 {
     display: inline-block;
     padding: 14px 32px;
     font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 500;
+    letter-spacing: 0.4px;
     border: 1px solid var(--color-border);
     border-radius: 4px;
     cursor: pointer;
@@ -93,18 +105,19 @@ h1, h2, h3, h4 {
     color: var(--color-primary);
 }
 
+/* CTA principal de conversión: Terracota Imperial con texto blanco (WCAG AA) */
 .btn-primary {
-    background-color: var(--color-primary);
+    background-color: var(--color-accent);
     color: var(--color-white);
-    border-color: var(--color-primary);
+    border-color: var(--color-accent);
 }
 
 .btn-primary:hover {
-    background-color: var(--color-accent);
-    color: var(--color-primary);
-    border-color: var(--color-accent);
-    transform: translateY(-1px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    background-color: var(--color-accent-hover);
+    color: var(--color-white);
+    border-color: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px var(--color-shadow-cta);
 }
 
 .btn-secondary {
@@ -115,7 +128,8 @@ h1, h2, h3, h4 {
 
 .btn-secondary:hover {
     background-color: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-ivory);
+    transform: translateY(-1px);
 }
 
 .btn-outline {
@@ -127,6 +141,7 @@ h1, h2, h3, h4 {
 .btn-outline:hover {
     border-color: var(--color-accent);
     color: var(--color-accent);
+    background-color: var(--color-accent-soft);
 }
 
 .btn-block {
@@ -180,43 +195,79 @@ h1, h2, h3, h4 {
     top: 0;
     left: 0;
     width: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
+    background: rgba(245, 241, 234, 0.94);
+    backdrop-filter: blur(12px);
     z-index: 1000;
     border-bottom: 1px solid var(--color-border);
     transition: var(--transition);
 }
 
 .navbar.scrolled {
-    box-shadow: 0 1px 20px var(--color-shadow);
+    background: rgba(245, 241, 234, 0.98);
+    box-shadow: 0 4px 24px var(--color-shadow);
 }
 
 .navbar.scrolled .container {
-    padding: 12px 20px;
+    padding: 10px 20px;
+}
+
+.navbar.scrolled .logo-seal {
+    width: 38px;
+    height: 38px;
 }
 
 .navbar .container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 20px;
+    padding: 14px 20px;
     max-width: 1400px;
     transition: var(--transition);
 }
 
 .logo {
-    font-family: var(--font-heading);
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--color-primary);
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    letter-spacing: -1px;
+    gap: 12px;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: var(--transition);
 }
 
-.logo span {
-    color: var(--color-accent);
-    font-weight: 400;
+.logo:hover .logo-seal {
+    transform: rotate(-4deg) scale(1.04);
+}
+
+.logo-seal {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.logo-wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.logo-name {
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-primary);
+}
+
+.logo-tagline {
+    font-family: var(--font-body);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    margin-top: 2px;
 }
 
 .nav-links {
@@ -240,7 +291,8 @@ h1, h2, h3, h4 {
 .nav-actions {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
+    flex-shrink: 0;
 }
 
 .nav-actions button {
@@ -250,6 +302,9 @@ h1, h2, h3, h4 {
     color: var(--color-text);
     transition: var(--transition);
     padding: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .nav-actions button:hover {
@@ -257,10 +312,10 @@ h1, h2, h3, h4 {
 }
 
 .cart-count {
-    background: var(--color-primary);
+    background: var(--color-accent);
     color: var(--color-white);
     font-size: 0.65rem;
-    padding: 1px 6px;
+    padding: 2px 6px;
     border-radius: 10px;
     margin-left: 4px;
     font-weight: 600;
@@ -268,7 +323,7 @@ h1, h2, h3, h4 {
     letter-spacing: 0.3px;
 }
 
-.menu-toggle {
+.nav-actions .menu-toggle {
     display: none;
     background: none;
     border: none;
@@ -305,17 +360,33 @@ h1, h2, h3, h4 {
 .hero-content {
     animation: fadeInUp 0.8s ease;
     flex: 1 1 450px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.hero-watermark {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: min(620px, 85vw);
+    height: auto;
+    opacity: 0.055;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
 }
 
 .hero .badge {
     display: inline-block;
-    background: var(--color-accent);
-    color: var(--color-white);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-hover);
+    border: 1px solid rgba(168, 93, 68, 0.25);
     padding: 6px 18px;
-    border-radius: 0;
-    font-size: 0.8rem;
-    font-weight: 500;
-    margin-bottom: 24px;
+    border-radius: 2px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    margin-bottom: 20px;
     letter-spacing: 2px;
     text-transform: uppercase;
 }
@@ -361,20 +432,20 @@ h1, h2, h3, h4 {
     aspect-ratio: 3 / 4;
     height: auto;
     border: 1px solid var(--color-border);
+    padding: 10px;
+    background: var(--color-white);
+    box-shadow: 0 24px 60px rgba(42, 36, 33, 0.12);
     overflow: hidden;
-    background: #000;
 }
 
 .hero-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.92;
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition: transform 0.7s ease;
 }
 
 .hero-image-frame:hover .hero-img {
-    opacity: 1;
     transform: scale(1.03);
 }
 
@@ -412,7 +483,9 @@ h1, h2, h3, h4 {
 /* Quick Categories */
 .quick-categories {
     padding: 80px 0;
-    background: var(--color-white);
+    background: var(--color-sand-soft);
+    border-top: 1px solid var(--color-border-soft);
+    border-bottom: 1px solid var(--color-border-soft);
 }
 
 .categories-grid {
@@ -432,18 +505,19 @@ h1, h2, h3, h4 {
     font-weight: 500;
     cursor: pointer;
     transition: var(--transition);
-    color: var(--color-text);
+    color: var(--color-primary);
 }
 
 .category-btn:hover {
     border-color: var(--color-accent);
     color: var(--color-accent);
+    background: var(--color-accent-soft);
 }
 
 .category-btn.active {
     background: var(--color-primary);
     border-color: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-ivory);
 }
 
 /* Products */
@@ -460,6 +534,7 @@ h1, h2, h3, h4 {
 .products .quick-categories {
     padding: 0;
     background: transparent;
+    border: none;
     margin-bottom: 40px;
 }
 
@@ -494,7 +569,7 @@ h1, h2, h3, h4 {
     cursor: pointer;
     color: var(--color-text);
     appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232A2421' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 10px center;
     background-size: 12px;
@@ -509,10 +584,10 @@ h1, h2, h3, h4 {
 
 .product-card {
     background: var(--color-white);
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-soft);
     border-radius: 4px;
     overflow: hidden;
-    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -520,14 +595,15 @@ h1, h2, h3, h4 {
 
 .product-card:hover {
     border-color: var(--color-accent);
-    box-shadow: 0 4px 20px var(--color-shadow);
+    box-shadow: 0 14px 36px rgba(42, 36, 33, 0.09);
+    transform: translateY(-3px);
 }
 
 .product-img {
     height: 400px;
     overflow: hidden;
     position: relative;
-    background: #f5f5f0;
+    background: var(--color-sand-soft);
 }
 
 .product-img img {
@@ -545,13 +621,13 @@ h1, h2, h3, h4 {
     position: absolute;
     top: 16px;
     left: 16px;
-    background: var(--color-accent);
-    color: var(--color-white);
-    padding: 4px 12px;
-    font-size: 0.7rem;
+    background: var(--color-primary);
+    color: var(--color-ivory);
+    padding: 5px 12px;
+    font-size: 0.68rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
     z-index: 2;
 }
 
@@ -600,28 +676,29 @@ h1, h2, h3, h4 {
 .product-price {
     font-size: 1.15rem;
     font-weight: 600;
-    color: var(--color-text);
+    color: var(--color-primary);
 }
 
 .btn-quick-add {
-    padding: 7px 14px;
-    border: 1px solid var(--color-border);
+    padding: 8px 14px;
+    border: 1px solid var(--color-accent);
     background: transparent;
-    color: var(--color-primary);
+    color: var(--color-accent);
     border-radius: 4px;
     font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
     cursor: pointer;
     transition: var(--transition);
 }
 
 .btn-quick-add:hover {
-    background: var(--color-primary);
-    border-color: var(--color-primary);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
     color: var(--color-white);
+    box-shadow: 0 6px 16px var(--color-shadow-cta);
 }
 
 .pagination {
@@ -669,6 +746,7 @@ h1, h2, h3, h4 {
 .about {
     padding: 100px 0;
     background: var(--color-white);
+    border-top: 1px solid var(--color-border-soft);
 }
 
 .about-grid {
@@ -680,7 +758,7 @@ h1, h2, h3, h4 {
 
 .about-img img {
     border-radius: 4px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    box-shadow: 0 24px 60px rgba(42, 36, 33, 0.1);
 }
 
 .about-text h2 {
@@ -717,9 +795,9 @@ h1, h2, h3, h4 {
 
 /* Newsletter */
 .newsletter {
-    padding: 80px 0;
+    padding: 88px 0;
     background: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-ivory);
     text-align: center;
 }
 
@@ -729,14 +807,14 @@ h1, h2, h3, h4 {
 }
 
 .newsletter h2 {
-    color: var(--color-white);
+    color: var(--color-ivory);
     font-size: 2.2rem;
     margin-bottom: 12px;
     font-weight: 400;
 }
 
 .newsletter p {
-    color: rgba(255,255,255,0.7);
+    color: var(--color-sand);
     margin-bottom: 32px;
     font-size: 1rem;
     font-weight: 300;
@@ -752,32 +830,40 @@ h1, h2, h3, h4 {
 .newsletter-form input {
     flex: 1;
     padding: 14px 20px;
-    border: 1px solid rgba(255,255,255,0.2);
+    border: 1px solid rgba(216, 206, 194, 0.35);
     border-radius: 4px;
     font-family: var(--font-body);
     font-size: 0.95rem;
-    background: rgba(255,255,255,0.05);
-    color: var(--color-white);
+    background: rgba(245, 241, 234, 0.08);
+    color: var(--color-ivory);
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: var(--color-accent-light);
 }
 
 .newsletter-form input::placeholder {
-    color: rgba(255,255,255,0.5);
+    color: rgba(216, 206, 194, 0.65);
 }
 
-/* ← Botón visible sobre fondo oscuro */
 .newsletter-form .btn-primary {
     background-color: var(--color-accent);
-    color: var(--color-primary);
+    border-color: var(--color-accent);
+    color: var(--color-white);
 }
 
 .newsletter-form .btn-primary:hover {
-    background-color: var(--color-white);
+    background-color: var(--color-ivory);
+    border-color: var(--color-ivory);
+    color: var(--color-primary);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
 }
 
 /* Footer */
 .footer {
     background: var(--color-primary-dark);
-    color: var(--color-white);
+    color: var(--color-ivory);
     padding: 80px 0 30px;
 }
 
@@ -789,27 +875,39 @@ h1, h2, h3, h4 {
 }
 
 .footer-brand .logo {
-    color: var(--color-white);
-    margin-bottom: 16px;
-    display: inline-block;
+    margin-bottom: 18px;
+}
+
+.footer-brand .logo-seal {
+    width: 58px;
+    height: 58px;
+}
+
+.footer-brand .logo-name {
+    color: var(--color-ivory);
+    font-size: 1.7rem;
+}
+
+.footer-brand .logo-tagline {
+    color: var(--color-sand);
 }
 
 .footer-brand p {
-    color: rgba(255,255,255,0.5);
+    color: rgba(245, 241, 234, 0.68);
     font-size: 0.9rem;
     line-height: 1.7;
     font-weight: 300;
 }
 
 .footer-links h4 {
-    color: var(--color-white);
+    color: var(--color-ivory);
     font-size: 1rem;
     margin-bottom: 20px;
     font-weight: 500;
 }
 
 .footer-links a {
-    color: rgba(255,255,255,0.5);
+    color: rgba(245, 241, 234, 0.72);
     font-size: 0.9rem;
     display: block;
     margin-bottom: 14px;
@@ -818,57 +916,107 @@ h1, h2, h3, h4 {
 }
 
 .footer-links a:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-light);
     padding-left: 4px;
 }
 
 .socials {
     display: flex;
     gap: 16px;
+    flex-wrap: wrap;
 }
 
 .socials a {
     display: inline-block;
-    color: rgba(255,255,255,0.5);
+    color: rgba(245, 241, 234, 0.72);
 }
 
 .socials a:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-light);
     padding-left: 0;
 }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(216, 206, 194, 0.14);
     padding-top: 28px;
     text-align: center;
-    color: rgba(255,255,255,0.3);
+    color: rgba(216, 206, 194, 0.55);
     font-size: 0.85rem;
     font-weight: 300;
 }
 
-/* Contact Page */
-.contact-grid {
+/* Contact Page (tarjeta split con medallón central del logo DiAri) */
+.contact-card {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
+    grid-template-columns: 1.05fr 0.95fr;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(42, 36, 33, 0.08);
 }
 
-.contact-info h2 {
-    font-size: 2.2rem;
-    margin-bottom: 16px;
+.contact-form-wrapper {
+    padding: 52px 48px;
+}
+
+.contact-form-wrapper h2 {
+    font-size: 2.3rem;
+    margin-bottom: 10px;
     font-weight: 400;
 }
 
-.contact-info p {
+.contact-lead {
     color: var(--color-text-light);
-    margin-bottom: 36px;
-    font-size: 1rem;
+    font-size: 0.96rem;
     font-weight: 300;
+    margin-bottom: 28px;
+    line-height: 1.6;
+}
+
+.contact-info {
+    background: var(--color-sand-soft);
+    border-left: 1px solid var(--color-border);
+    padding: 48px 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+}
+
+.contact-logo-medallion {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: var(--color-ivory);
+    border: 2px solid var(--color-accent);
+    box-shadow:
+        0 0 0 10px rgba(168, 93, 68, 0.08),
+        0 18px 40px rgba(42, 36, 33, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 26px;
+}
+
+.contact-brand-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.contact-details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
 }
 
 .contact-item {
-    margin-bottom: 32px;
+    margin-bottom: 0;
     display: flex;
     align-items: flex-start;
     gap: 14px;
@@ -877,26 +1025,40 @@ h1, h2, h3, h4 {
 .contact-item strong {
     display: block;
     color: var(--color-primary);
-    margin-bottom: 4px;
-    font-size: 0.9rem;
-    font-weight: 500;
+    margin-bottom: 2px;
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 
 .contact-item p {
     color: var(--color-text-light);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 300;
     margin-bottom: 0;
 }
 
 /* ← Redes sociales visibles dentro de contacto (fondo claro) */
+.contact-info .socials {
+    width: 100%;
+    justify-content: center;
+    padding-top: 4px;
+}
+
 .contact-info .socials a {
     color: var(--color-primary);
-    text-decoration: underline;
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-ivory);
+    transition: var(--transition);
 }
 
 .contact-info .socials a:hover {
-    color: var(--color-accent);
+    color: var(--color-white);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
 }
 
 .contact-form {
@@ -935,11 +1097,11 @@ h1, h2, h3, h4 {
 }
 
 .form-success {
-    color: #2f855a;
-    background: #f0fff4;
+    color: var(--color-primary);
+    background: var(--color-accent-soft);
     padding: 20px;
     border-radius: 4px;
-    border: 1px solid #9ae6b4;
+    border: 1px solid var(--color-accent);
     text-align: center;
     margin-top: 10px;
 }
@@ -961,7 +1123,7 @@ h1, h2, h3, h4 {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.85);
+    background: rgba(42, 36, 33, 0.9);
     display: none;
     align-items: center;
     justify-content: center;
@@ -1038,7 +1200,7 @@ h1, h2, h3, h4 {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.7);
+    background: rgba(42, 36, 33, 0.65);
     display: none;
     align-items: center;
     justify-content: center;
@@ -1087,7 +1249,7 @@ h1, h2, h3, h4 {
     height: 420px;
     border-radius: 4px;
     overflow: hidden;
-    background: #f5f5f0;
+    background: var(--color-sand-soft);
     border: 1px solid var(--color-border);
 }
 
@@ -1270,7 +1432,7 @@ h1, h2, h3, h4 {
     transition: transform 0.35s ease;
     display: flex;
     flex-direction: column;
-    box-shadow: -10px 0 40px rgba(0,0,0,0.08);
+    box-shadow: -10px 0 40px rgba(42, 36, 33, 0.14);
     border-left: 1px solid var(--color-border);
 }
 
@@ -1318,7 +1480,7 @@ h1, h2, h3, h4 {
     height: 110px;
     border-radius: 4px;
     overflow: hidden;
-    background: #f5f5f0;
+    background: var(--color-sand-soft);
     flex-shrink: 0;
     border: 1px solid var(--color-border);
 }
@@ -1374,13 +1536,14 @@ h1, h2, h3, h4 {
 }
 
 .remove-item {
-    color: #c53030;
+    color: var(--color-accent-hover);
     background: none;
     border: none;
     font-size: 0.8rem;
     cursor: pointer;
     margin-top: 4px;
     padding: 0;
+    text-decoration: underline;
 }
 
 .cart-footer {
@@ -1403,7 +1566,7 @@ h1, h2, h3, h4 {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.4);
+    background: rgba(42, 36, 33, 0.45);
     z-index: 2900;
     display: none;
 }
@@ -1417,16 +1580,17 @@ h1, h2, h3, h4 {
     position: fixed;
     bottom: 30px;
     right: 30px;
+    max-width: calc(100vw - 32px);
     background: var(--color-primary);
-    color: var(--color-white);
+    color: var(--color-ivory);
     padding: 14px 24px;
     border-radius: 4px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 12px 30px rgba(42, 36, 33, 0.28);
     z-index: 5000;
     display: none;
     font-size: 0.95rem;
     font-weight: 400;
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(216, 206, 194, 0.2);
 }
 
 /* Responsive general */
@@ -1435,9 +1599,21 @@ h1, h2, h3, h4 {
         grid-template-columns: 1fr;
         gap: 60px;
     }
-    .contact-grid {
+    .contact-card {
         grid-template-columns: 1fr;
-        gap: 60px;
+    }
+    .contact-form-wrapper {
+        padding: 36px 24px;
+    }
+    .contact-info {
+        border-left: none;
+        border-top: 1px solid var(--color-border);
+        padding: 40px 24px;
+    }
+    .contact-logo-medallion {
+        width: 200px;
+        height: 200px;
+        padding: 22px;
     }
     .modal-content {
         grid-template-columns: 1fr;
@@ -1455,7 +1631,7 @@ h1, h2, h3, h4 {
         top: 100%;
         left: 0;
         width: 100%;
-        background: var(--color-white);
+        background: var(--color-ivory);
         flex-direction: column;
         padding: 24px;
         border-top: 1px solid var(--color-border);
@@ -1464,8 +1640,8 @@ h1, h2, h3, h4 {
     .nav-links.active {
         display: flex;
     }
-    .menu-toggle {
-        display: block;
+    .nav-actions .menu-toggle {
+        display: inline-flex;
     }
     .section-header {
         flex-direction: column;
@@ -1478,6 +1654,32 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 576px) {
+    .navbar .container {
+        padding: 12px 14px;
+    }
+    .logo {
+        gap: 8px;
+    }
+    .logo-seal {
+        width: 34px;
+        height: 34px;
+    }
+    .logo-name {
+        font-size: 1.25rem;
+    }
+    .logo-tagline {
+        font-size: 0.48rem;
+        letter-spacing: 0.14em;
+    }
+    .nav-actions {
+        gap: 8px;
+    }
+    .notify {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        text-align: center;
+    }
     .newsletter-form {
         flex-direction: column;
     }

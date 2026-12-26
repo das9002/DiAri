@@ -1,20 +1,31 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto | ESSENCE</title>
+    <title>Contacto | DiAri</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23ffffff'%3EE%3Ctspan fill='%23c5a059'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../img/Concepto%201%20%C2%B7%20Sello%20secundario%20DA.svg">
     <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
 
     <nav class="navbar" id="navbar">
         <div class="container">
-            <a href="../index.html" class="logo">ESSENCE<span>.</span></a>
+            <a href="../index.html" class="logo" aria-label="DiAri — Inicio">
+                <img src="../img/Concepto%201%20%C2%B7%20Sello%20secundario%20DA.svg" alt="Sello DiAri"
+                    class="logo-seal">
+                <span class="logo-wordmark">
+                    <span class="logo-name">DiAri</span>
+                    <span class="logo-tagline">Fragancias y más</span>
+                </span>
+            </a>
             <div class="nav-links">
                 <a href="../index.html">Inicio</a>
                 <a href="productos.html">Catálogo</a>
@@ -24,14 +35,31 @@
             </div>
             <div class="nav-actions">
                 <button class="search-btn" aria-label="Buscar">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="icon icon-search">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
                 </button>
                 <button class="cart-btn" aria-label="Carrito de compras" id="cartBtn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-cart"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="icon icon-cart">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                        <path d="M3 6h18" />
+                        <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
                     <span class="cart-count">0</span>
                 </button>
                 <button class="menu-toggle" id="menuToggle" aria-label="Menú">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-menu"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="icon icon-menu">
+                        <line x1="4" y1="12" x2="20" y2="12" />
+                        <line x1="4" y1="6" x2="20" y2="6" />
+                        <line x1="4" y1="18" x2="20" y2="18" />
+                    </svg>
                 </button>
             </div>
         </div>
@@ -40,7 +68,12 @@
     <div class="search-overlay" id="searchOverlay">
         <div class="search-container">
             <button class="close-search" id="closeSearch" aria-label="Cerrar búsqueda">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-close"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="icon icon-close">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
             </button>
             <input type="text" id="searchInput" placeholder="Buscar fragancias...">
             <div id="searchResults" class="search-results"></div>
@@ -48,70 +81,107 @@
     </div>
 
     <section class="contact-page">
-        <div class="container contact-grid">
-            <div class="contact-info" id="datos-contacto">
-                <h2>Contáctanos</h2>
-                <p>¿Tienes dudas sobre alguna fragancia? ¿Necesitas ayuda para elegir el perfume perfecto? Escríbenos y te responderemos a la brevedad.</p>
-                <div class="contact-item">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-map-pin contact-icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0"/><circle cx="12" cy="10" r="3"/></svg>
-                    <div>
-                        <strong>Dirección</strong>
-                        <p>Calle de la Fragancia 123, Barrio de las Artes, Madrid, España</p>
+        <div class="container">
+            <div class="contact-card">
+                <div class="contact-form-wrapper" id="formulario">
+                    <h2>Contáctanos</h2>
+                    <p class="contact-lead">¿Tienes dudas sobre alguna fragancia? Escríbenos y te asesoramos para elegir
+                        el aroma perfecto.</p>
+                    <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                        <!-- Reemplaza TU_ACCESS_KEY con tu clave real de https://web3forms.com -->
+                        <input type="hidden" name="access_key" value="TU_ACCESS_KEY">
+                        <input type="hidden" name="from_name" value="DiAri Fragancias y Más">
+                        <div class="form-group">
+                            <label for="name">Nombre completo</label>
+                            <input type="text" id="name" name="name" required placeholder="Juan Pérez">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" required placeholder="juan@correo.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <input type="text" id="subject" name="subject" placeholder="Consulta sobre producto">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" name="message" rows="4" required
+                                placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Enviar mensaje</button>
+                    </form>
+                    <div class="form-success" id="formSuccess" style="display:none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                            class="icon icon-check success-icon">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <p>Mensaje enviado correctamente. Nos pondremos en contacto contigo pronto.</p>
                     </div>
                 </div>
-                <div class="contact-item">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-phone contact-icon"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    <div>
-                        <strong>Teléfono</strong>
-                        <p>+34 600 000 000</p>
+                <div class="contact-info" id="datos-contacto">
+                    <div class="contact-logo-medallion">
+                        <img src="../img/Concepto%201%20%C2%B7%20Sello%20secundario%20DA.svg"
+                            alt="DiAri Fragancias y Más" class="contact-brand-logo">
                     </div>
-                </div>
-                <div class="contact-item">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-mail contact-icon"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                    <div>
-                        <strong>Email</strong>
-                        <p>hola@essenceperfumes.com</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="icon icon-map-pin contact-icon">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            <div>
+                                <strong>Dirección</strong>
+                                <p>Calle de la Fragancia 123, Barrio de las Artes, Madrid, España</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="icon icon-phone contact-icon">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                            <div>
+                                <strong>Teléfono</strong>
+                                <p>+34 600 000 000</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="icon icon-mail contact-icon">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            <div>
+                                <strong>Email</strong>
+                                <p>hola@essenceperfumes.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" class="icon icon-clock contact-icon">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                            <div>
+                                <strong>Horario</strong>
+                                <p>Lunes a Sábado: 10:00 – 20:00 | Domingo: Cerrado</p>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="contact-item">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-clock contact-icon"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    <div>
-                        <strong>Horario</strong>
-                        <p>Lunes a Sábado: 10:00 – 20:00 | Domingo: Cerrado</p>
+                    <div class="socials">
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram">Instagram</a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                            aria-label="Facebook">Facebook</a>
+                        <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer"
+                            aria-label="Pinterest">Pinterest</a>
                     </div>
-                </div>
-                <div class="socials">
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
-                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
-                    <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">Pinterest</a>
-                </div>
-            </div>
-            <div class="contact-form-wrapper" id="formulario">
-                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-                    <!-- Reemplaza TU_ACCESS_KEY con tu clave real de https://web3forms.com -->
-                    <input type="hidden" name="access_key" value="TU_ACCESS_KEY">
-                    <input type="hidden" name="from_name" value="ESSENCE Perfumería">
-                    <div class="form-group">
-                        <label for="name">Nombre completo</label>
-                        <input type="text" id="name" name="name" required placeholder="Juan Pérez">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Correo electrónico</label>
-                        <input type="email" id="email" name="email" required placeholder="juan@correo.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Asunto</label>
-                        <input type="text" id="subject" name="subject" placeholder="Consulta sobre producto">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Mensaje</label>
-                        <textarea id="message" name="message" rows="5" required placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-block">Enviar mensaje</button>
-                </form>
-                <div class="form-success" id="formSuccess" style="display:none;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-check success-icon"><polyline points="20 6 9 17 4 12"/></svg>
-                    <p>Mensaje enviado correctamente. Nos pondremos en contacto contigo pronto.</p>
                 </div>
             </div>
         </div>
@@ -120,8 +190,15 @@
     <footer class="footer">
         <div class="container footer-grid">
             <div class="footer-brand">
-                <a href="../index.html" class="logo">ESSENCE<span>.</span></a>
-                <p>Perfumería de lujo dedicada al arte de la fragancia fina desde 2024.</p>
+                <a href="../index.html" class="logo" aria-label="DiAri — Inicio">
+                    <img src="../img/Concepto%201%20%C2%B7%20Sello%20secundario%20DA.svg" alt="Sello DiAri"
+                        class="logo-seal">
+                    <span class="logo-wordmark">
+                        <span class="logo-name">DiAri</span>
+                        <span class="logo-tagline">Fragancias y más</span>
+                    </span>
+                </a>
+                <p>Perfumería dedicada al arte de la fragancia fina desde 2024.</p>
             </div>
             <div class="footer-links">
                 <h4>Tienda</h4>
@@ -139,22 +216,31 @@
             <div class="footer-links">
                 <h4>Síguenos</h4>
                 <div class="socials">
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
-                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
-                    <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">Pinterest</a>
-                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="Instagram">Instagram</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="Facebook">Facebook</a>
+                    <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="Pinterest">Pinterest</a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer"
+                        aria-label="TikTok">TikTok</a>
                 </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 ESSENCE Perfumería de Lujo. Todos los derechos reservados.</p>
+            <p>&copy; 2026 DiAri Fragancias y Más. Todos los derechos reservados.</p>
         </div>
     </footer>
 
     <div class="modal-overlay" id="productModal">
         <div class="modal">
             <button class="close-modal" id="closeModal" aria-label="Cerrar vista de producto">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-close"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="icon icon-close">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
             </button>
             <div class="modal-content">
                 <div class="modal-img">
@@ -191,11 +277,20 @@
                     <div class="modal-actions">
                         <div class="qty-selector">
                             <button class="qty-btn" id="qtyMinus" aria-label="Disminuir cantidad">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-minus"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="icon icon-minus">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                </svg>
                             </button>
                             <input type="number" id="qtyInput" value="1" min="1">
                             <button class="qty-btn" id="qtyPlus" aria-label="Aumentar cantidad">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-plus"><line x1="12" y1="5" x2="12" y2="19"/><line x1="19" y1="12" x2="5" y2="12"/></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="icon icon-plus">
+                                    <line x1="12" y1="5" x2="12" y2="19" />
+                                    <line x1="19" y1="12" x2="5" y2="12" />
+                                </svg>
                             </button>
                         </div>
                         <button class="btn btn-primary btn-add" id="modalAddBtn">Agregar al carrito</button>
@@ -209,7 +304,12 @@
         <div class="cart-header">
             <h2>Tu Carrito</h2>
             <button class="close-cart" id="closeCart" aria-label="Cerrar carrito">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-close"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                    class="icon icon-close">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
             </button>
         </div>
         <div class="cart-items" id="cartItems"></div>
@@ -225,4 +325,5 @@
 
     <script src="../js/main.js"></script>
 </body>
+
 </html>

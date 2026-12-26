@@ -496,7 +496,7 @@ function setupEventListeners() {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        nombre_completo: 'Suscriptor Club ESSENCE',
+                        nombre_completo: 'Suscriptor Club DiAri',
                         email,
                         suscrito_newsletter: 1
                     })
@@ -622,7 +622,7 @@ function finalizarCompra() {
     const lineas = detailedItems.map(item =>
         `• ${item.nombre} (${item.size} ml) x${item.cantidad} — ${formatPrice(item.precio * item.cantidad)}`
     );
-    const mensaje = `Hola, quiero realizar el siguiente pedido en ESSENCE:\n\n${lineas.join('\n')}\n\nTotal: ${formatPrice(total)}`;
+    const mensaje = `Hola, quiero realizar el siguiente pedido en DiAri:\n\n${lineas.join('\n')}\n\nTotal: ${formatPrice(total)}`;
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
 
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');

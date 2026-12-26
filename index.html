@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESSENCE | Perfumería de Lujo</title>
+    <meta name="description" content="Descubre nuestra colección exclusiva de perfumes de lujo. Fragancias únicas para hombres y mujeres.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231a1a1a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23ffffff'%3EE%3Ctspan fill='%23c5a059'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">ESSENCE<span>.</span></a>
+            <div class="nav-links">
+                <a href="#inicio" class="active">Inicio</a>
+                <a href="html.html">html</a>
+                <a href="html/productos.html">Catálogo</a>
+                <a href="#categorias">Categorías</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="html/contacto.html">Contacto</a>
+            </div>
+            <div class="nav-actions">
+                <button class="search-btn" aria-label="Buscar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+                <button class="cart-btn" aria-label="Carrito de compras" id="cartBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-cart"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-menu"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <button class="close-search" id="closeSearch" aria-label="Cerrar búsqueda">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-close"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <input type="text" id="searchInput" placeholder="Buscar fragancias...">
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </div>
+
+    <header class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <span class="badge">Nueva Colección 2026</span>
+                <h1>El Arte del Aroma<br><span>Encapsulado en Vidrio</span></h1>
+                <p>Descubre fragancias que cuentan historias. Ingredientes raros, maestría francesa y elegancia atemporal para quienes buscan lo excepcional.</p>
+                <div class="hero-actions">
+                    <a href="html/productos.html" class="btn btn-primary">Explorar Colección</a>
+                    <a href="#categorias" class="btn btn-secondary">Ver Categorías</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-frame">
+                    <img src="https://images.unsplash.com/photo-1609175235148-2fe181db7f36?w=800&h=1200&fit=crop&q=80" alt="Perfume Essence" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="quick-categories" id="categorias">
+        <div class="container">
+            <h2 class="section-title">Explorar por Familia Olfativa</h2>
+            <div class="categories-grid">
+                <button class="category-btn active" data-category="todos">Todos</button>
+                <button class="category-btn" data-category="floral">Floral</button>
+                <button class="category-btn" data-category="oriental">Oriental</button>
+                <button class="category-btn" data-category="amaderada">Amaderada</button>
+                <button class="category-btn" data-category="citrica">Cítrica</button>
+                <button class="category-btn" data-category="unisex">Unisex</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="coleccion">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Nuestros Best Sellers</h2>
+                <div class="sort-select">
+                    <label for="sort">Ordenar por</label>
+                    <select id="sort">
+                        <option value="featured">Destacados</option>
+                        <option value="price-asc">Precio: Menor a Mayor</option>
+                        <option value="price-desc">Precio: Mayor a Menor</option>
+                        <option value="name">Nombre A-Z</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid" data-featured-only="true"></div>
+            <div class="pagination" id="pagination"></div>
+            <div class="section-cta">
+                <a href="html/productos.html" class="btn btn-outline">Ver catálogo completo</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="nosotros">
+        <div class="container about-grid">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1744367848791-90dd0fcafd66?w=800&h=800&fit=crop&q=80" alt="Laboratorio de perfumes">
+            </div>
+            <div class="about-text">
+                <h2>Más que un perfume, una experiencia</h2>
+                <p>En ESSENCE creemos que cada fragancia es una firma personal. Trabajamos con perfumistas maestros de Grasse, la capital mundial del perfume, para crear composiciones que perduran en la memoria y en la piel.</p>
+                <ul class="features-list">
+                    <li><span class="feature-check"></span> Ingredientes 100% naturales y sostenibles</li>
+                    <li><span class="feature-check"></span> Envases de vidrio reciclable de lujo</li>
+                    <li><span class="feature-check"></span> Larga duración (8-12 horas en piel)</li>
+                    <li><span class="feature-check"></span> Envío gratis en compras sobre €100</li>
+                </ul>
+                <a href="html/contacto.html" class="btn btn-outline">Conoce nuestra historia</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container newsletter-content">
+            <div class="newsletter-text">
+                <h2>Únete al Club ESSENCE</h2>
+                <p>Recibe novedades, lanzamientos exclusivos y un 15% de descuento en tu primera compra.</p>
+            </div>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="tu@correo.com" required>
+                <button type="submit" class="btn btn-primary">Suscribirme</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">ESSENCE<span>.</span></a>
+                <p>Perfumería de lujo dedicada al arte de la fragancia fina desde 2024.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Tienda</h4>
+                <a href="html/productos.html">Catálogo completo</a>
+                <a href="#categorias">Familias olfativas</a>
+                <a href="#coleccion">Best sellers</a>
+                <a href="#nosotros">Nuestra historia</a>
+            </div>
+            <div class="footer-links">
+                <h4>Atención al cliente</h4>
+                <a href="html/contacto.html">Contáctanos</a>
+                <a href="html/contacto.html#datos-contacto">Horarios y boutique</a>
+                <a href="html/contacto.html#formulario">Asesoría olfativa</a>
+            </div>
+            <div class="footer-links">
+                <h4>Síguenos</h4>
+                <div class="socials">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+                    <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">Pinterest</a>
+                    <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ESSENCE Perfumería de Lujo. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <button class="close-modal" id="closeModal" aria-label="Cerrar vista de producto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-close"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="modal-content">
+                <div class="modal-img">
+                    <img id="modalImg" src="" alt="">
+                </div>
+                <div class="modal-info">
+                    <p class="modal-category" id="modalCategory">Categoría</p>
+                    <h2 id="modalTitle">Producto</h2>
+                    <p class="modal-concentration" id="modalConcentration">Eau de Parfum</p>
+                    <p class="modal-price" id="modalPrice">€0,00</p>
+                    <p class="modal-desc" id="modalDesc">Descripción del producto.</p>
+                    <div class="olfactory-pyramid" id="modalNotes">
+                        <div class="note-item">
+                            <span class="note-label">Salida</span>
+                            <span class="note-value" id="noteSalida">—</span>
+                        </div>
+                        <div class="note-item">
+                            <span class="note-label">Corazón</span>
+                            <span class="note-value" id="noteCorazon">—</span>
+                        </div>
+                        <div class="note-item">
+                            <span class="note-label">Fondo</span>
+                            <span class="note-value" id="noteFondo">—</span>
+                        </div>
+                    </div>
+                    <div class="size-selector-wrapper">
+                        <span class="size-label">Tamaño</span>
+                        <div class="size-selector" id="sizeSelector">
+                            <button type="button" class="size-btn" data-size="30">30 ml</button>
+                            <button type="button" class="size-btn active" data-size="50">50 ml</button>
+                            <button type="button" class="size-btn" data-size="100">100 ml</button>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <div class="qty-selector">
+                            <button class="qty-btn" id="qtyMinus" aria-label="Disminuir cantidad">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-minus"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            </button>
+                            <input type="number" id="qtyInput" value="1" min="1">
+                            <button class="qty-btn" id="qtyPlus" aria-label="Aumentar cantidad">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-plus"><line x1="12" y1="5" x2="12" y2="19"/><line x1="19" y1="12" x2="5" y2="12"/></svg>
+                            </button>
+                        </div>
+                        <button class="btn btn-primary btn-add" id="modalAddBtn">Agregar al carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button class="close-cart" id="closeCart" aria-label="Cerrar carrito">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-close"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">€0,00</span>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn">Finalizar compra</button>
+        </div>
+    </div>
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

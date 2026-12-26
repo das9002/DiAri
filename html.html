@@ -1,0 +1,2116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Estudio de Fondos Pixel Art Hi-Bit (640x360)</title>
+<style>
+  :root {
+    --bg: #111922;
+    --panel: #18232e;
+    --panel-2: #1f2e3b;
+    --border: #2e4350;
+    --text: #f4ece0;
+    --muted: #9ab0b6;
+    --accent: #35bca9;
+    --accent-bright: #72edcf;
+    --warm: #f59a5b;
+    --warm-dark: #d95d39;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  .mono {
+    font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    background: #141e27;
+    padding: 16px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.18rem;
+    letter-spacing: 0.01em;
+    color: #fffdf2;
+  }
+  .brand p {
+    margin: 3px 0 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  button, select {
+    font: inherit;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 8px 13px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, transform 0.06s;
+  }
+  button:hover, select:hover {
+    border-color: var(--accent);
+    background: #253848;
+  }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: 0.55; cursor: wait; }
+  .btn-primary {
+    background: var(--warm-dark);
+    border-color: var(--warm);
+    color: #fffdf2;
+    font-weight: 700;
+    padding: 9px 18px;
+  }
+  .btn-primary:hover {
+    background: #e56a44;
+    border-color: #ffe4b8;
+  }
+  .btn-teal {
+    background: #1e7f7d;
+    border-color: var(--accent);
+    color: #fffdf2;
+    font-weight: 600;
+  }
+  .btn-teal:hover {
+    background: #269994;
+    border-color: var(--accent-bright);
+  }
+  .btn-sm {
+    padding: 4px 9px;
+    font-size: 0.76rem;
+  }
+  main {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 18px 20px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1020px) {
+    main { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .card-head {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #16202a;
+  }
+  .card-head h2 {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #fffdf2;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 720px) {
+    .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .tab {
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+  }
+  .tab strong {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .tab span {
+    display: block;
+    font-size: 0.72rem;
+  }
+  .tab.active {
+    border-color: var(--accent-bright);
+    background: #1b2f3d;
+    box-shadow: inset 0 0 0 1px rgba(114, 237, 207, 0.25);
+  }
+  .tab.active strong { color: var(--accent-bright); }
+  .stage-wrap {
+    background: #0b1116;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #stage {
+    width: 100%;
+    max-width: 960px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: -webkit-crisp-edges;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    border: 1px solid #2e4350;
+    background: #0f3e4e;
+  }
+  .controls {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .ctrl-group input[type="range"] {
+    accent-color: var(--accent);
+    width: 104px;
+  }
+  .ctrl-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    color: var(--text);
+    user-select: none;
+  }
+  .ctrl-check input { accent-color: var(--accent); cursor: pointer; }
+  .biome-note {
+    padding: 10px 14px 14px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .status-bar {
+    margin-top: 10px;
+    min-height: 22px;
+    font-size: 0.8rem;
+    color: var(--accent-bright);
+  }
+  .layer-list {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .layer-item {
+    border: 1px solid var(--border);
+    background: #141e27;
+    border-radius: 7px;
+    padding: 8px 10px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+  }
+  .layer-item.emissive {
+    border-color: #2c6a99;
+    background: #12212c;
+  }
+  .layer-meta strong {
+    display: block;
+    font-size: 0.78rem;
+    color: #fffdf2;
+    word-break: break-word;
+  }
+  .layer-meta span {
+    display: block;
+    font-size: 0.71rem;
+    color: var(--muted);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #20313d;
+    color: var(--accent-bright);
+    margin-left: 4px;
+  }
+  .badge.warm { color: #fce89a; background: #4a2d15; }
+  .palette-section {
+    grid-column: 1 / -1;
+  }
+  .palette-grid {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .ramp-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+    background: #141e27;
+  }
+  .ramp-title {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.77rem;
+    margin-bottom: 6px;
+    color: #fffdf2;
+  }
+  .ramp-title span { color: var(--muted); }
+  .swatches {
+    display: flex;
+    gap: 3px;
+  }
+  .swatch {
+    flex: 1;
+    height: 28px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+  }
+  .swatch:hover {
+    outline: 2px solid #fffdf2;
+    z-index: 2;
+  }
+  .metrics {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.77rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .metrics strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Estudio de Fondos Pixel Art Hi-Bit &mdash; 640&times;360 Nativo</h1>
+    <p>4 biomas originales sin costuras &middot; 25 capas PNG (20 base + 5 emisivas) + 4 compuestos &middot; Paleta de 69 colores &middot; Exportaci&oacute;n sin servidor</p>
+  </div>
+  <div class="header-actions">
+    <select id="exportScale" title="Escala entera de exportaci&oacute;n PNG">
+      <option value="1">Escala 1&times; (640&times;360 nativo)</option>
+      <option value="2">Escala 2&times; (1280&times;720 HD)</option>
+      <option value="3">Escala 3&times; (1920&times;1080 Full HD)</option>
+    </select>
+    <button id="btnDownloadPng" title="Descarga la imagen compuesta actual en PNG sin p&eacute;rdida">Descargar PNG</button>
+    <button id="btnDownloadBiome" class="btn-primary" title="Descarga este escenario en ZIP con capas, paletas y manifest.json">Descargar</button>
+    <button id="btnDownloadAll" class="btn-teal" title="Descarga los 4 biomas completos en un solo ZIP (34 archivos)">Descargar pack completo (.zip)</button>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="tabs" id="biomeTabs"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 id="activeTitle">Terrazas de Hormig&oacute;n y Cobre</h2>
+        <span class="mono" style="font-size:0.75rem;color:var(--accent-bright);" id="camReadout">camX: 0 px | bucle 640 px</span>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="stage" width="640" height="360"></canvas>
+      </div>
+      <div class="controls">
+        <button id="btnPlay" class="btn-sm">Pausar</button>
+        <label class="ctrl-group">
+          <span>Velocidad</span>
+          <input id="speedSlider" type="range" min="0" max="4" step="1" value="1" />
+          <span class="mono" id="speedLabel">1 px/f</span>
+        </label>
+        <label class="ctrl-group">
+          <span>C&aacute;mara</span>
+          <input id="camSlider" type="range" min="0" max="639" step="1" value="0" />
+        </label>
+        <label class="ctrl-check"><input id="chkHero" type="checkbox" checked /> H&eacute;roe Cronomensor</label>
+        <label class="ctrl-check"><input id="chkGray" type="checkbox" /> Escala de grises (valor)</label>
+        <label class="ctrl-check"><input id="chkGrid" type="checkbox" /> Rejilla 16&times;16</label>
+        <label class="ctrl-check"><input id="chkEmissiveOnly" type="checkbox" /> Solo emisiva</label>
+        <label class="ctrl-check"><input id="chkPollen" type="checkbox" checked /> Polen vivo (vista)</label>
+      </div>
+      <div class="biome-note">
+        <span id="activeDesc"></span>
+        <span class="mono" id="activeLoopHint"></span>
+      </div>
+    </div>
+    <div class="status-bar mono" id="statusBar">Listo. Los controles de vista previa no alteran el ZIP descargado.</div>
+  </section>
+
+  <aside class="card">
+    <div class="card-head">
+      <h2>Capas de Paralaje</h2>
+      <span class="mono" style="font-size:0.72rem;color:var(--muted);" id="layerCountLabel">6 capas</span>
+    </div>
+    <div class="layer-list" id="layerList"></div>
+    <div class="metrics">
+      <span>Base: <strong>640&times;360</strong></span>
+      <span>Luz: <strong>sup-izq</strong></span>
+      <span>Alfa: <strong>duro 0/255</strong></span>
+      <span>Dither: <strong>Bayer 4&times;4 mundo</strong></span>
+    </div>
+  </aside>
+
+  <section class="card palette-section">
+    <div class="card-head">
+      <h2>Paleta Maestra Unificada (69 colores &middot; 11 rampas)</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button id="btnPalGpl" class="btn-sm">Descargar .gpl (GIMP/Aseprite)</button>
+        <button id="btnPalPal" class="btn-sm">Descargar .pal (JASC-PAL)</button>
+        <button id="btnPalHex" class="btn-sm">Descargar .hex (Lospec)</button>
+      </div>
+    </div>
+    <div class="palette-grid" id="paletteGrid"></div>
+    <div class="metrics">
+      <span id="swatchInfo">Haz clic en cualquier muestra para copiar su c&oacute;digo HEX y ver su rampa.</span>
+    </div>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+const W = 640;
+const H = 360;
+
+// Matriz Bayer 4x4 (0..15) anclada a coordenadas enteras de cada capa
+const BAYER4 = [
+   0,  8,  2, 10,
+  12,  4, 14,  6,
+   3, 11,  1,  9,
+  15,  7, 13,  5
+];
+
+// Paleta maestra verificada (69 colores unicos, 11 rampas)
+const PALETTE_RAMPS = [
+  { id: "HC", name: "Hormigon_Sol", role: "Arquitectura / losas", cols: ["#2F4858","#48687A","#6D8B99","#9AB0B6","#C8CBC2","#E4DDCA","#F4ECE0","#FFFDF2"] },
+  { id: "SK", name: "Cielo_Cenital", role: "Cielo / bruma / nubes", cols: ["#1D6F8A","#2E91AC","#50B5C7","#7DD2DA","#B0E7E5","#DCF2E6","#F7EED0","#FFFDF5"] },
+  { id: "CP", name: "Cobre_Patina", role: "Tuberias / toldos / torres", cols: ["#4A271E","#6F3B27","#9C5732","#C97D45","#E8A968","#F7D39C"] },
+  { id: "OX", name: "Patina_Oxidada", role: "Cupulas / cornisas / reliquia", cols: ["#1F4D4B","#31706B","#4B978C","#78BFB0","#B0E0D2"] },
+  { id: "FL", name: "Follaje_Esmeralda", role: "Arboles / hiedra / jardines", cols: ["#123836","#1D564B","#2B785A","#499E64","#7BC26A","#B9E07B"] },
+  { id: "AQ", name: "Agua_Turquesa", role: "Canales / mar / cascadas", cols: ["#0F3E4E","#166275","#1F8D9A","#3EBAC0","#7CE0DE","#CCFBF8"] },
+  { id: "GD", name: "Polen_Dorado", role: "Polen / sol calido / runas", cols: ["#4A2D15","#7B4A1B","#B07323","#D9A035","#F2CA63","#FCE89A","#FFF9D9"] },
+  { id: "SL", name: "Pizarra_Subterranea", role: "Boveda / piedra humeda", cols: ["#16222B","#20313D","#2E4350","#425864","#5F727A","#869191"] },
+  { id: "SP", name: "Panel_Solar", role: "Celdas fotovoltaicas", cols: ["#132B45","#1C446E","#2C6A99","#4FA0C9","#9DD6EB","#EDFCFF"] },
+  { id: "EC", name: "Eco_Acumulador", role: "Bioluminiscencia / emisivo", cols: ["#144B4E","#1E7F7D","#35BCA9","#72EDCF","#D4FFF5"] },
+  { id: "CR", name: "Cronomensor_Heroe", role: "Capa indigo + bufanda terracota", cols: ["#141529","#242A52","#3D4782","#D95D39","#F59A5B","#FFE4B8"] }
+];
+
+const R = {};
+const ALL_COLORS = [];
+const RGB_CACHE = new Map();
+
+for (const ramp of PALETTE_RAMPS) {
+  R[ramp.id] = ramp.cols;
+  ramp.cols.forEach((hex, idx) => {
+    const clean = hex.slice(1);
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    RGB_CACHE.set(hex, [r, g, b]);
+    ALL_COLORS.push({ hex, r, g, b, name: ramp.name + "_" + idx, ramp: ramp.name });
+  });
+}
+
+function getRgb(hex) {
+  return RGB_CACHE.get(hex) || [255, 0, 255];
+}
+
+// PRNG determinista (Mulberry32)
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Rasterizador pixel-perfect sobre Uint8ClampedArray (sin suavizado)
+class PixelBuffer {
+  constructor(w = W, h = H) {
+    this.w = w;
+    this.h = h;
+    this.data = new Uint8ClampedArray(w * h * 4);
+  }
+  wrapX(x) {
+    const ix = Math.floor(x);
+    return ((ix % this.w) + this.w) % this.w;
+  }
+  setPx(x, y, hex) {
+    if (!hex) return;
+    const iy = Math.floor(y);
+    if (iy < 0 || iy >= this.h) return;
+    const ix = this.wrapX(x);
+    const rgb = getRgb(hex);
+    const i = (iy * this.w + ix) * 4;
+    this.data[i] = rgb[0];
+    this.data[i + 1] = rgb[1];
+    this.data[i + 2] = rgb[2];
+    this.data[i + 3] = 255;
+  }
+  clearPx(x, y) {
+    const iy = Math.floor(y);
+    if (iy < 0 || iy >= this.h) return;
+    const ix = this.wrapX(x);
+    const i = (iy * this.w + ix) * 4;
+    this.data[i] = 0;
+    this.data[i + 1] = 0;
+    this.data[i + 2] = 0;
+    this.data[i + 3] = 0;
+  }
+  getRgba(x, y) {
+    const iy = Math.max(0, Math.min(this.h - 1, Math.floor(y)));
+    const ix = this.wrapX(x);
+    const i = (iy * this.w + ix) * 4;
+    return [this.data[i], this.data[i + 1], this.data[i + 2], this.data[i + 3]];
+  }
+  bayer(x, y) {
+    const wx = this.wrapX(x);
+    const iy = Math.floor(y) & 3;
+    return BAYER4[iy * 4 + (wx & 3)];
+  }
+  rect(x, y, w, h, hex) {
+    const x0 = Math.floor(x), y0 = Math.floor(y);
+    const x1 = x0 + Math.floor(w), y1 = y0 + Math.floor(h);
+    for (let py = y0; py < y1; py++) {
+      if (py < 0 || py >= this.h) continue;
+      for (let px = x0; px < x1; px++) this.setPx(px, py, hex);
+    }
+  }
+  clearRect(x, y, w, h) {
+    const x0 = Math.floor(x), y0 = Math.floor(y);
+    const x1 = x0 + Math.floor(w), y1 = y0 + Math.floor(h);
+    for (let py = y0; py < y1; py++) {
+      if (py < 0 || py >= this.h) continue;
+      for (let px = x0; px < x1; px++) this.clearPx(px, py);
+    }
+  }
+  ditherRect(x, y, w, h, hex, thresh) {
+    const x0 = Math.floor(x), y0 = Math.floor(y);
+    const x1 = x0 + Math.floor(w), y1 = y0 + Math.floor(h);
+    for (let py = y0; py < y1; py++) {
+      if (py < 0 || py >= this.h) continue;
+      for (let px = x0; px < x1; px++) {
+        if (this.bayer(px, py) < thresh) this.setPx(px, py, hex);
+      }
+    }
+  }
+  ditherBand(y0, y1, colTop, colBot) {
+    const iy0 = Math.max(0, Math.floor(y0));
+    const iy1 = Math.min(this.h, Math.floor(y1));
+    const span = Math.max(1, iy1 - iy0);
+    for (let y = iy0; y < iy1; y++) {
+      const t = (y - iy0) / span;
+      for (let x = 0; x < this.w; x++) {
+        const useBot = t * 16 > this.bayer(x, y);
+        this.setPx(x, y, useBot ? colBot : colTop);
+      }
+    }
+  }
+  hLine(x0, x1, y, hex) {
+    const a = Math.floor(Math.min(x0, x1));
+    const b = Math.floor(Math.max(x0, x1));
+    for (let x = a; x <= b; x++) this.setPx(x, y, hex);
+  }
+  vLine(x, y0, y1, hex) {
+    const a = Math.floor(Math.min(y0, y1));
+    const b = Math.floor(Math.max(y0, y1));
+    for (let y = a; y <= b; y++) this.setPx(x, y, hex);
+  }
+  line(x0, y0, x1, y1, hex) {
+    let ix0 = Math.floor(x0), iy0 = Math.floor(y0);
+    const ix1 = Math.floor(x1), iy1 = Math.floor(y1);
+    const dx = Math.abs(ix1 - ix0), dy = -Math.abs(iy1 - iy0);
+    const sx = ix0 < ix1 ? 1 : -1, sy = iy0 < iy1 ? 1 : -1;
+    let err = dx + dy;
+    while (true) {
+      this.setPx(ix0, iy0, hex);
+      if (ix0 === ix1 && iy0 === iy1) break;
+      const e2 = 2 * err;
+      if (e2 >= dy) { err += dy; ix0 += sx; }
+      if (e2 <= dx) { err += dx; iy0 += sy; }
+    }
+  }
+  disc(cx, cy, r, hex) {
+    const ri = Math.ceil(r);
+    const r2 = r * r;
+    for (let dy = -ri; dy <= ri; dy++) {
+      for (let dx = -ri; dx <= ri; dx++) {
+        if (dx * dx + dy * dy <= r2) this.setPx(cx + dx, cy + dy, hex);
+      }
+    }
+  }
+  ditherDisc(cx, cy, r, hex, thresh) {
+    const ri = Math.ceil(r);
+    const r2 = r * r;
+    for (let dy = -ri; dy <= ri; dy++) {
+      for (let dx = -ri; dx <= ri; dx++) {
+        if (dx * dx + dy * dy <= r2 && this.bayer(cx + dx, cy + dy) < thresh) {
+          this.setPx(cx + dx, cy + dy, hex);
+        }
+      }
+    }
+  }
+  ellipse(cx, cy, rx, ry, hex) {
+    const irx = Math.ceil(rx), iry = Math.ceil(ry);
+    const invRx = 1 / (rx * rx), invRy = 1 / (ry * ry);
+    for (let dy = -iry; dy <= iry; dy++) {
+      for (let dx = -irx; dx <= irx; dx++) {
+        if (dx * dx * invRx + dy * dy * invRy <= 1.0) this.setPx(cx + dx, cy + dy, hex);
+      }
+    }
+  }
+  clearEllipse(cx, cy, rx, ry) {
+    const irx = Math.ceil(rx), iry = Math.ceil(ry);
+    const invRx = 1 / (rx * rx), invRy = 1 / (ry * ry);
+    for (let dy = -iry; dy <= iry; dy++) {
+      for (let dx = -irx; dx <= irx; dx++) {
+        if (dx * dx * invRx + dy * dy * invRy <= 1.0) this.clearPx(cx + dx, cy + dy);
+      }
+    }
+  }
+  poly(pts, hex, thresh = 16) {
+    let minY = this.h, maxY = 0;
+    for (const p of pts) {
+      if (p[1] < minY) minY = p[1];
+      if (p[1] > maxY) maxY = p[1];
+    }
+    minY = Math.max(0, Math.floor(minY));
+    maxY = Math.min(this.h - 1, Math.ceil(maxY));
+    const n = pts.length;
+    for (let y = minY; y <= maxY; y++) {
+      const sy = y + 0.5;
+      const xs = [];
+      for (let i = 0, j = n - 1; i < n; j = i++) {
+        const y0 = pts[j][1], y1 = pts[i][1];
+        const x0 = pts[j][0], x1 = pts[i][0];
+        if ((y0 <= sy && y1 > sy) || (y1 <= sy && y0 > sy)) {
+          xs.push(x0 + (sy - y0) * (x1 - x0) / (y1 - y0));
+        }
+      }
+      xs.sort((a, b) => a - b);
+      for (let k = 0; k + 1 < xs.length; k += 2) {
+        const xStart = Math.floor(xs[k]);
+        const xEnd = Math.ceil(xs[k + 1]);
+        for (let x = xStart; x < xEnd; x++) {
+          if (thresh >= 16 || this.bayer(x, y) < thresh) this.setPx(x, y, hex);
+        }
+      }
+    }
+  }
+  blitFrom(src) {
+    const d = src.data;
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i + 3] > 0) {
+        this.data[i] = d[i];
+        this.data[i + 1] = d[i + 1];
+        this.data[i + 2] = d[i + 2];
+        this.data[i + 3] = 255;
+      }
+    }
+  }
+  toCanvas() {
+    const c = document.createElement("canvas");
+    c.width = this.w;
+    c.height = this.h;
+    const ctx = c.getContext("2d");
+    ctx.putImageData(new ImageData(this.data, this.w, this.h), 0, 0);
+    return c;
+  }
+}
+
+// Primitivas artisticas Hi-Bit reutilizables
+function drawCloud(buf, cx, cy, width, height, cShade, cMid, cLit, cRim, seed) {
+  const rng = mulberry32(seed);
+  const lobes = [];
+  const count = 4 + Math.floor(rng() * 4);
+  for (let i = 0; i < count; i++) {
+    const t = count === 1 ? 0.5 : i / (count - 1);
+    const lx = cx + (t - 0.5) * width * 0.85;
+    const arch = 1 - Math.abs(t - 0.45) * 1.45;
+    const lr = Math.max(7, height * (0.38 + Math.max(0.1, arch) * 0.42 + rng() * 0.12));
+    const ly = cy - Math.max(0, arch) * height * 0.35 + (rng() - 0.5) * 4;
+    lobes.push([lx, ly, lr]);
+  }
+  for (const [lx, ly, lr] of lobes) buf.ellipse(lx + 1, ly + 3, lr * 1.08, lr * 0.72, cShade);
+  buf.rect(cx - width * 0.48, cy + 1, width * 0.96, Math.max(3, height * 0.25), cShade);
+  for (const [lx, ly, lr] of lobes) buf.ellipse(lx, ly + 1, lr * 1.02, lr * 0.68, cMid);
+  for (const [lx, ly, lr] of lobes) buf.ellipse(lx - 2, ly - 1, lr * 0.88, lr * 0.58, cLit);
+  for (const [lx, ly, lr] of lobes) {
+    if (ly < cy + 2) buf.ellipse(lx - 3, ly - 3, lr * 0.62, lr * 0.36, cRim);
+  }
+  buf.rect(cx - width * 0.55, cy + height * 0.22, width * 1.1, Math.max(2, Math.floor(height * 0.12)), cShade);
+}
+
+function drawFoliageCluster(buf, cx, cy, r, seed, darkBias = false) {
+  const rng = mulberry32(seed);
+  const f = R.FL;
+  const c0 = f[0], c1 = f[1], c2 = f[2], c3 = f[3], c4 = f[4], c5 = f[5];
+  const sub = 3 + Math.floor(rng() * 4);
+  const pts = [[cx, cy, r]];
+  for (let i = 0; i < sub; i++) {
+    const ang = rng() * Math.PI * 2;
+    const dist = r * (0.35 + rng() * 0.45);
+    pts.push([cx + Math.cos(ang) * dist, cy + Math.sin(ang) * dist * 0.75, r * (0.48 + rng() * 0.32)]);
+  }
+  for (const [x, y, sr] of pts) buf.ellipse(x + 2, y + 3, sr * 1.03, sr * 0.86, c0);
+  for (const [x, y, sr] of pts) buf.ellipse(x + 1, y + 1, sr * 0.96, sr * 0.82, c1);
+  for (const [x, y, sr] of pts) buf.ellipse(x, y, sr * 0.88, sr * 0.76, darkBias ? c1 : c2);
+  for (const [x, y, sr] of pts) buf.ellipse(x - sr * 0.18, y - sr * 0.2, sr * 0.68, sr * 0.58, darkBias ? c2 : c3);
+  if (!darkBias) {
+    for (const [x, y, sr] of pts) {
+      if (y <= cy + 2) buf.ellipse(x - sr * 0.28, y - sr * 0.34, sr * 0.42, sr * 0.34, c4);
+    }
+    buf.disc(cx - r * 0.38, cy - r * 0.42, Math.max(2, r * 0.24), c5);
+  }
+}
+
+function drawCypress(buf, cx, yBase, h, w, seed) {
+  const rng = mulberry32(seed);
+  const f = R.FL;
+  buf.rect(cx - 2, yBase - 12, 4, 12, R.CP[0]);
+  buf.vLine(cx - 2, yBase - 12, yBase - 1, R.CP[1]);
+  const tiers = Math.max(4, Math.floor(h / 10));
+  for (let i = 0; i < tiers; i++) {
+    const t = i / (tiers - 1);
+    const ty = yBase - 10 - t * (h - 12);
+    const rw = Math.max(3, Math.floor(w * (1 - t * 0.82) + (rng() * 2 - 1)));
+    buf.ellipse(cx + 1, ty + 2, rw + 1, 7, f[0]);
+    buf.ellipse(cx, ty, rw, 6, f[1]);
+    buf.ellipse(cx - 1, ty - 1, Math.max(2, rw * 0.78), 5, f[2]);
+    buf.ellipse(cx - 2, ty - 2, Math.max(1, rw * 0.52), 3, f[3]);
+    if (i > 1) buf.ellipse(cx - 2, ty - 3, Math.max(1, rw * 0.28), 2, f[4]);
+  }
+  buf.vLine(cx - 1, yBase - h - 4, yBase - h + 2, f[5]);
+}
+
+function drawHangingVines(buf, x0, x1, yTop, minLen, maxLen, step, seed, underground = false) {
+  const rng = mulberry32(seed);
+  const cDark = underground ? R.SL[1] : R.FL[0];
+  const cMid  = underground ? R.FL[0] : R.FL[2];
+  const cLit  = underground ? R.FL[2] : R.FL[4];
+  for (let x = x0; x < x1; x += step) {
+    if (rng() < 0.35) continue;
+    const len = minLen + Math.floor(rng() * (maxLen - minLen));
+    let vx = x + Math.floor((rng() - 0.5) * 4);
+    for (let dy = 0; dy < len; dy++) {
+      if (dy > 0 && dy % 9 === 0 && rng() < 0.65) vx += rng() < 0.5 ? -1 : 1;
+      buf.setPx(vx, yTop + dy, dy % 5 === 0 ? cDark : cMid);
+      if (dy % 6 === 2) {
+        buf.setPx(vx - 1, yTop + dy, cLit);
+        buf.setPx(vx + 1, yTop + dy + 1, cDark);
+      }
+      if (dy === len - 1) buf.setPx(vx - 1, yTop + dy, cLit);
+    }
+  }
+}
+
+function drawCopperDome(buf, cx, yBase, r, useOxidized) {
+  const p = useOxidized ? R.OX : R.CP;
+  const c0 = p[0], c1 = p[1], c2 = p[2], c3 = p[3], c4 = p[4];
+  for (let dy = -r; dy <= 0; dy++) {
+    const hw = Math.floor(Math.sqrt(r * r - dy * dy));
+    for (let dx = -hw; dx <= hw; dx++) {
+      const u = dx / Math.max(1, hw);
+      const v = dy / Math.max(1, r);
+      let col = c2;
+      if (u > 0.42 || v > -0.14) col = c0;
+      else if (u > 0.14) col = c1;
+      else if (u < -0.52 && v < -0.25) col = c4;
+      else if (u < -0.18 && v < -0.18) col = c3;
+      const rib = Math.abs(Math.sin(u * Math.PI * 2.5));
+      if (rib < 0.08 && hw > 8) col = u < -0.1 ? c4 : c0;
+      buf.setPx(cx + dx, yBase + dy, col);
+    }
+  }
+  buf.rect(cx - r - 2, yBase, r * 2 + 4, 4, R.HC[2]);
+  buf.hLine(cx - r - 2, cx + r + 2, yBase, R.HC[5]);
+  buf.rect(cx - r - 1, yBase + 2, Math.floor(r * 0.7), 2, R.HC[4]);
+  buf.rect(cx - 2, yBase - r - 6, 4, 6, R.CP[2]);
+  buf.vLine(cx - 2, yBase - r - 6, yBase - r, R.CP[4]);
+  buf.vLine(cx, yBase - r - 14, yBase - r - 6, R.CP[3]);
+  buf.setPx(cx, yBase - r - 15, R.CP[5]);
+  if (!useOxidized) {
+    for (let dx = -r + 6; dx < r - 6; dx += 9) {
+      buf.vLine(cx + dx, yBase - Math.floor(r * 0.45), yBase - 1, R.OX[2]);
+      buf.setPx(cx + dx, yBase - 1, R.OX[3]);
+    }
+  }
+}
+
+function drawMasonryBlock(buf, x, y, w, h, bh, cBase, cLit, cShade, cJoint, seed) {
+  const rng = mulberry32(seed);
+  buf.rect(x, y, w, h, cBase);
+  for (let row = 0; row * bh < h; row++) {
+    const ry = y + row * bh;
+    buf.hLine(x, x + w - 1, ry, cJoint);
+    if (ry + 1 < y + h) buf.hLine(x, x + w - 2, ry + 1, cLit);
+    const stagger = (row % 2) * 8;
+    for (let bx = x + stagger; bx < x + w; bx += 16) {
+      buf.vLine(bx, ry, Math.min(y + h - 1, ry + bh - 1), cJoint);
+      if (rng() < 0.16 && bx + 14 < x + w && ry + bh - 1 < y + h) {
+        buf.rect(bx + 1, ry + 2, 13, bh - 3, rng() < 0.5 ? cShade : cLit);
+      }
+    }
+  }
+  buf.vLine(x, y, y + h - 1, cLit);
+  buf.vLine(x + w - 1, y, y + h - 1, cShade);
+}
+
+function drawArchWall(buf, x, yTop, yBase, w, innerW, springY, cWall, cLit, cShade, cDeep, cTrim) {
+  const h = yBase - yTop;
+  const cx = Math.floor(x + w / 2);
+  const rx = Math.floor(innerW / 2);
+  const ry = Math.max(8, Math.floor(rx * 1.05));
+  buf.rect(x, yTop, w, h, cWall);
+  buf.ellipse(cx + 2, springY + 1, rx + 3, ry + 3, cDeep);
+  buf.rect(cx - rx - 3, springY + 1, (rx + 3) * 2, yBase - springY, cDeep);
+  buf.hLine(x, x + w - 1, yTop, cTrim);
+  buf.hLine(x, x + w - 1, yTop + 1, cLit);
+  buf.vLine(x, yTop, yBase - 1, cLit);
+  buf.vLine(x + w - 1, yTop, yBase - 1, cShade);
+  buf.clearEllipse(cx, springY, rx, ry);
+  buf.clearRect(cx - rx, springY, rx * 2 + 1, yBase - springY + 1);
+  for (let ang = Math.PI; ang <= Math.PI * 1.72; ang += 0.05) {
+    const px = Math.round(cx + Math.cos(ang) * (rx + 1));
+    const py = Math.round(springY + Math.sin(ang) * (ry + 1));
+    buf.setPx(px, py, cDeep);
+  }
+  buf.vLine(cx + rx + 1, springY, yBase - 1, cLit);
+  buf.vLine(cx - rx - 1, springY, yBase - 1, cDeep);
+}
+
+function renderWaterReflection(dst, yStart, waterH, srcBuf, flipBaseY, seed, glintX = -1) {
+  const aq = R.AQ;
+  const rng = mulberry32(seed);
+  for (let y = yStart; y < Math.min(dst.h, yStart + waterH); y++) {
+    const dy = y - yStart;
+    const depth = dy / Math.max(1, waterH - 1);
+    const waveShift = Math.round(Math.sin(dy * 0.48 + seed * 0.3) * (1.2 + depth * 2.2));
+    for (let x = 0; x < dst.w; x++) {
+      if (dy === 0 || (dy === 1 && (x + dy) % 3 !== 0)) {
+        dst.setPx(x, y, dy === 0 ? aq[5] : aq[4]);
+        continue;
+      }
+      const sy = Math.max(0, Math.min(srcBuf.h - 1, flipBaseY - Math.floor(dy * 1.15)));
+      const rgba = srcBuf.getRgba(x + waveShift, sy);
+      let lum = 0.50;
+      if (rgba[3] > 0) {
+        lum = (0.2126 * rgba[0] + 0.7152 * rgba[1] + 0.0722 * rgba[2]) / 255;
+      }
+      let v = lum * 0.78 + 0.22 - depth * 0.36;
+      if (glintX >= 0) {
+        const dx = Math.abs(((x - glintX + W / 2) % W + W) % W - W / 2);
+        const cone = 18 + depth * 72;
+        if (dx < cone) {
+          const g = 1 - dx / cone;
+          v += g * g * 0.38;
+        }
+      }
+      const scaled = Math.max(0, Math.min(4.99, v * 5.0));
+      const idx = Math.floor(scaled);
+      const frac = scaled - idx;
+      const pick = (frac * 16 > dst.bayer(x, y)) ? Math.min(5, idx + 1) : idx;
+      dst.setPx(x, y, aq[pick]);
+    }
+  }
+  for (let row = 4; row < waterH - 2; row += Math.max(4, Math.floor(3 + row * 0.16))) {
+    const count = 8 + Math.floor(row * 0.15);
+    for (let k = 0; k < count; k++) {
+      const rx = Math.floor(rng() * dst.w);
+      const len = 4 + Math.floor(rng() * (6 + row * 0.22));
+      dst.hLine(rx, rx + len, yStart + row, row < 12 ? aq[5] : aq[4]);
+    }
+  }
+}
+
+// ============================================================
+// BIOMA 1: Terrazas de Hormigon y Cobre (Mediodia Solar)
+// ============================================================
+function buildTerrazas() {
+  const sky = new PixelBuffer();
+  sky.rect(0, 0, W, 48, R.SK[0]);
+  sky.ditherBand(48, 102, R.SK[0], R.SK[1]);
+  sky.ditherBand(102, 152, R.SK[1], R.SK[2]);
+  sky.ditherBand(152, 200, R.SK[2], R.SK[3]);
+  sky.ditherBand(200, 248, R.SK[3], R.SK[4]);
+  sky.ditherBand(248, 294, R.SK[4], R.SK[5]);
+  sky.ditherBand(294, 360, R.SK[5], R.SK[6]);
+  sky.ditherDisc(118, 66, 50, R.SK[6], 5);
+  sky.ditherDisc(118, 66, 33, R.SK[6], 11);
+  sky.disc(118, 66, 20, R.SK[6]);
+  sky.disc(118, 66, 14, R.SK[7]);
+  drawCloud(sky, 270, 78, 118, 42, R.SK[3], R.SK[5], R.SK[6], R.SK[7], 11);
+  drawCloud(sky, 495, 68, 142, 48, R.SK[3], R.SK[5], R.SK[6], R.SK[7], 12);
+  drawCloud(sky, 610, 126, 98, 32, R.SK[4], R.SK[5], R.SK[6], R.SK[7], 13);
+  drawCloud(sky, 178, 144, 128, 36, R.SK[4], R.SK[5], R.SK[6], R.SK[7], 14);
+  drawCloud(sky, 388, 156, 110, 30, R.SK[4], R.SK[5], R.SK[6], R.SK[7], 15);
+
+  const far = new PixelBuffer();
+  const farBlocks = [
+    [0,192,48],[44,162,40],[82,204,54],[130,178,42],[168,146,36],[200,190,62],
+    [258,170,48],[302,198,42],[340,158,38],[376,184,56],[428,202,44],[468,166,46],
+    [510,188,52],[558,154,34],[588,192,52]
+  ];
+  for (const [bx, by, bw] of farBlocks) {
+    far.rect(bx, by, bw, 315 - by, R.SK[2]);
+    far.vLine(bx, by, 314, R.SK[4]);
+    far.hLine(bx, bx + bw - 1, by, R.SK[4]);
+    far.vLine(bx + bw - 1, by, 314, R.SK[1]);
+  }
+  far.ellipse(186, 146, 14, 12, R.SK[2]);
+  far.ellipse(184, 144, 9, 8, R.SK[4]);
+  far.ellipse(359, 158, 15, 13, R.SK[2]);
+  far.ellipse(357, 156, 10, 9, R.SK[4]);
+  far.ellipse(575, 154, 12, 10, R.SK[2]);
+  const nearSil = [[18,216,66],[96,208,58],[214,218,74],[320,210,64],[444,216,72],[548,206,66]];
+  for (const [bx, by, bw] of nearSil) {
+    far.rect(bx, by, bw, 315 - by, R.HC[2]);
+    far.hLine(bx, bx + bw - 1, by, R.SK[4]);
+    far.vLine(bx, by, 314, R.HC[3]);
+    for (let wy = by + 10; wy < 285; wy += 12) {
+      for (let wx = bx + 8; wx < bx + bw - 10; wx += 10) {
+        far.rect(wx, wy, 4, 6, R.SK[1]);
+      }
+    }
+  }
+
+  const mid = new PixelBuffer();
+  const villas = [
+    { x: 34, y: 120, w: 78, h: 70, ox: true },
+    { x: 242, y: 108, w: 94, h: 82, ox: false },
+    { x: 468, y: 118, w: 88, h: 72, ox: true }
+  ];
+  for (const v of villas) {
+    drawMasonryBlock(mid, v.x, v.y, v.w, v.h, 8, R.HC[4], R.HC[5], R.HC[3], R.HC[2], v.x * 3);
+    mid.rect(v.x + v.w - 10, v.y, 10, v.h, R.HC[2]);
+    drawCopperDome(mid, Math.floor(v.x + v.w / 2), v.y, Math.floor(v.w * 0.28), v.ox);
+    for (let wx = v.x + 12; wx < v.x + v.w - 18; wx += 20) {
+      mid.rect(wx, v.y + 18, 9, 15, R.HC[1]);
+      mid.rect(wx + 1, v.y + 19, 3, 13, R.SK[3]);
+      mid.hLine(wx - 1, wx + 9, v.y + 33, R.HC[6]);
+    }
+  }
+  for (let i = 0; i < 8; i++) {
+    drawFoliageCluster(mid, i * 80 + 40, 178 + (i % 2) * 4, 18 + (i % 3) * 3, 100 + i, false);
+  }
+  for (let i = 0; i < 8; i++) {
+    drawArchWall(mid, i * 80, 178, 306, 80, 50, 222, R.HC[3], R.HC[5], R.HC[1], R.HC[0], R.HC[6]);
+    mid.hLine(i * 80, i * 80 + 79, 188, R.HC[2]);
+    mid.hLine(i * 80, i * 80 + 79, 190, R.HC[4]);
+  }
+  mid.rect(0, 170, W, 8, R.HC[4]);
+  mid.hLine(0, W - 1, 170, R.HC[7]);
+  mid.hLine(0, W - 1, 177, R.HC[1]);
+  drawHangingVines(mid, 0, W, 178, 12, 38, 14, 202, false);
+
+  const heroArch = new PixelBuffer();
+  const buildings = [
+    { x: 14, y: 86, w: 168, h: 204, awning: true, dome: false },
+    { x: 222, y: 112, w: 170, h: 178, awning: true, dome: true },
+    { x: 444, y: 94, w: 166, h: 196, awning: true, dome: false }
+  ];
+  for (let idx = 0; idx < buildings.length; idx++) {
+    const b = buildings[idx];
+    drawMasonryBlock(heroArch, b.x, b.y, b.w, b.h, 10, R.HC[5], R.HC[6], R.HC[4], R.HC[3], 300 + idx);
+    heroArch.rect(b.x + b.w - 24, b.y, 24, b.h, R.HC[2]);
+    heroArch.rect(b.x + b.w - 8, b.y, 8, b.h, R.HC[1]);
+    heroArch.vLine(b.x, b.y, b.y + b.h - 1, R.HC[7]);
+    heroArch.rect(b.x - 4, b.y - 6, b.w + 8, 8, R.OX[2]);
+    heroArch.hLine(b.x - 4, b.x + b.w + 3, b.y - 6, R.OX[4]);
+    heroArch.hLine(b.x - 4, b.x + b.w + 3, b.y + 1, R.OX[0]);
+    if (b.dome) drawCopperDome(heroArch, b.x + 74, b.y - 6, 30, false);
+    if (idx === 0) {
+      heroArch.rect(b.x + 36, b.y - 34, 42, 24, R.CP[2]);
+      heroArch.rect(b.x + 36, b.y - 34, 14, 24, R.CP[4]);
+      heroArch.rect(b.x + 68, b.y - 34, 10, 24, R.CP[0]);
+      heroArch.rect(b.x + 33, b.y - 37, 48, 4, R.OX[2]);
+      heroArch.hLine(b.x + 33, b.x + 80, b.y - 37, R.OX[4]);
+      heroArch.rect(b.x + 42, b.y - 10, 3, 4, R.CP[0]);
+      heroArch.rect(b.x + 68, b.y - 10, 3, 4, R.CP[0]);
+    }
+    if (idx === 2) {
+      heroArch.rect(b.x + 24, b.y - 24, 96, 18, R.OX[1]);
+      heroArch.hLine(b.x + 20, b.x + 124, b.y - 26, R.OX[3]);
+      for (let gx = b.x + 30; gx < b.x + 114; gx += 16) {
+        heroArch.rect(gx, b.y - 21, 10, 14, R.SK[4]);
+        heroArch.rect(gx + 1, b.y - 20, 3, 12, R.SK[7]);
+      }
+    }
+    const cols = 4;
+    const rows = Math.floor((b.h - 68) / 42);
+    for (let r = 0; r < rows; r++) {
+      const wy = b.y + 18 + r * 42;
+      for (let c = 0; c < cols; c++) {
+        const wx = b.x + 14 + c * 32;
+        if (wx + 20 > b.x + b.w - 28) continue;
+        heroArch.rect(wx, wy, 18, 24, R.SL[1]);
+        heroArch.rect(wx + 2, wy + 2, 14, 20, R.HC[0]);
+        heroArch.rect(wx + 3, wy + 3, 5, 16, R.SK[2]);
+        heroArch.vLine(wx + 4, wy + 4, wy + 12, R.SK[4]);
+        heroArch.vLine(wx + 9, wy + 2, wy + 21, R.HC[4]);
+        heroArch.hLine(wx + 2, wx + 15, wy + 11, R.HC[4]);
+        heroArch.rect(wx - 2, wy + 24, 22, 3, R.HC[7]);
+        heroArch.hLine(wx - 2, wx + 19, wy + 27, R.HC[2]);
+        if (b.awning && r === rows - 1) {
+          heroArch.poly([[wx - 3, wy - 1], [wx + 21, wy - 1], [wx + 23, wy + 6], [wx - 5, wy + 6]], c % 2 === 0 ? R.CP[3] : R.OX[2]);
+          heroArch.hLine(wx - 5, wx + 23, wy + 6, c % 2 === 0 ? R.CP[1] : R.OX[0]);
+          heroArch.hLine(wx - 3, wx + 21, wy - 1, c % 2 === 0 ? R.CP[5] : R.OX[4]);
+        }
+      }
+      heroArch.rect(b.x, wy + 31, b.w - 24, 3, R.HC[6]);
+      heroArch.hLine(b.x, b.x + b.w - 24, wy + 34, R.HC[2]);
+    }
+    const px = b.x + 26;
+    heroArch.rect(px, b.y + b.h - 40, 34, 40, R.HC[0]);
+    heroArch.ellipse(px + 17, b.y + b.h - 40, 17, 12, R.HC[0]);
+    heroArch.rect(px + 4, b.y + b.h - 36, 26, 36, R.SL[0]);
+    heroArch.vLine(px + 17, b.y + b.h - 36, b.y + b.h - 1, R.CP[1]);
+    const tx = b.x + b.w - 18;
+    heroArch.rect(tx, b.y + 4, 6, b.h - 4, R.CP[1]);
+    heroArch.vLine(tx + 1, b.y + 4, b.y + b.h - 1, R.CP[3]);
+    heroArch.vLine(tx + 5, b.y + 4, b.y + b.h - 1, R.CP[0]);
+    for (let fy = b.y + 20; fy < b.y + b.h; fy += 28) {
+      heroArch.rect(tx - 1, fy, 8, 3, R.CP[2]);
+      heroArch.setPx(tx, fy, R.CP[4]);
+    }
+    drawFoliageCluster(heroArch, b.x + 12, b.y - 4, 16, 400 + idx * 10, false);
+    drawFoliageCluster(heroArch, b.x + b.w - 30, b.y + 38, 13, 405 + idx * 10, false);
+    drawHangingVines(heroArch, b.x + 4, b.x + b.w - 28, b.y + 4, 16, 56, 22, 410 + idx * 10, false);
+  }
+  const cableSpans = [[182, 222, 118, 18], [392, 444, 128, 22], [610, 654, 112, 18]];
+  for (const [x0, x1, y0, sag] of cableSpans) {
+    for (let x = x0; x <= x1; x++) {
+      const t = (x - x0) / Math.max(1, x1 - x0);
+      const cy = y0 + sag * 4 * t * (1 - t);
+      heroArch.setPx(x, cy, R.CP[0]);
+      if (Math.floor(x) % 8 === 0 && t > 0.1 && t < 0.9) {
+        heroArch.rect(x - 1, cy + 1, 3, 4, x % 16 === 0 ? R.GD[4] : R.CP[3]);
+      }
+    }
+  }
+
+  const fg = new PixelBuffer();
+  fg.rect(0, 282, W, 18, R.HC[5]);
+  fg.hLine(0, W - 1, 282, R.HC[7]);
+  fg.hLine(0, W - 1, 283, R.HC[6]);
+  for (let x = 0; x < W; x += 32) {
+    fg.vLine(x, 282, 299, R.HC[3]);
+    fg.vLine(x + 1, 283, 298, R.HC[7]);
+  }
+  fg.rect(0, 300, W, 14, R.HC[1]);
+  fg.hLine(0, W - 1, 300, R.HC[3]);
+  fg.hLine(0, W - 1, 313, R.HC[0]);
+  for (let x = 0; x < W; x += 160) {
+    fg.rect(x + 70, 305, 20, 9, R.SL[0]);
+    fg.ellipse(x + 80, 305, 10, 4, R.SL[0]);
+    fg.vLine(x + 70, 304, 313, R.OX[0]);
+    fg.vLine(x + 90, 304, 313, R.HC[3]);
+    fg.rect(x + 28, 250, 4, 32, R.CP[1]);
+    fg.vLine(x + 28, 250, 281, R.CP[3]);
+    fg.rect(x + 25, 278, 10, 4, R.CP[2]);
+    fg.rect(x + 24, 244, 12, 6, R.CP[0]);
+    fg.rect(x + 26, 245, 8, 4, R.GD[5]);
+    fg.hLine(x + 23, x + 36, 243, R.OX[3]);
+  }
+  for (const fx of [118, 274, 434, 594]) {
+    fg.rect(fx, 273, 24, 9, R.HC[3]);
+    fg.hLine(fx, fx + 23, 273, R.HC[6]);
+    fg.rect(fx + 18, 273, 6, 9, R.HC[1]);
+    drawFoliageCluster(fg, fx + 12, 269, 9, 600 + fx, false);
+  }
+  const reflSrc = new PixelBuffer();
+  reflSrc.blitFrom(sky);
+  reflSrc.blitFrom(far);
+  reflSrc.blitFrom(mid);
+  reflSrc.blitFrom(heroArch);
+  renderWaterReflection(fg, 314, 46, reflSrc, 282, 701, 118);
+
+  // Emisiva acoplada a factor 1.00 para anclar faroles y destellos del canal sin deriva
+  const em = new PixelBuffer();
+  const rng = mulberry32(777);
+  for (let i = 0; i < 42; i++) {
+    const px = Math.floor(rng() * W);
+    const py = 50 + Math.floor(rng() * 255);
+    const sz = rng() < 0.3 ? 2 : 1;
+    em.rect(px, py, sz, sz, rng() < 0.45 ? R.GD[6] : R.GD[4]);
+  }
+  for (let x = 0; x < W; x += 160) {
+    em.ditherDisc(x + 30, 247, 10, R.GD[5], 6);
+    em.rect(x + 27, 246, 6, 3, R.GD[6]);
+  }
+  for (let i = 0; i < 18; i++) {
+    const gx = Math.floor(rng() * W);
+    const gy = 316 + Math.floor(rng() * 38);
+    em.hLine(gx, gx + 3 + Math.floor(rng() * 6), gy, R.AQ[5]);
+  }
+
+  return {
+    id: "terrazas_mediodia",
+    name: "Terrazas de Hormig\u00f3n y Cobre",
+    shortName: "Terrazas Solares",
+    tag: "Mediod\u00eda \u00b7 Ciudad Jard\u00edn",
+    desc: "Densidad vertical inspirada en Eastward, cielo abierto de Owlboy y luz solar direccional. La capa emisiva comparte factor 1.00 con faroles y canal.",
+    loopHint: "8 arcos \u00d7 80 px = 640 px",
+    groundY: 282,
+    heroX: 164,
+    layers: [
+      { file: "00_cielo.png", factor: 0.05, role: "Cielo cenital y nubes", buf: sky, isEmissive: false },
+      { file: "01_horizonte_ciudad.png", factor: 0.15, role: "Silueta urbana lejana", buf: far, isEmissive: false },
+      { file: "02_plano_medio_arcos.png", factor: 0.35, role: "Acueducto y c\u00fapulas", buf: mid, isEmissive: false },
+      { file: "03_arquitectura_principal.png", factor: 0.70, role: "Fachadas, toldos y cables", buf: heroArch, isEmissive: false },
+      { file: "04_primer_plano_jugable.png", factor: 1.00, role: "Paseo jugable y canal", buf: fg, isEmissive: false },
+      { file: "05_emissive_polen.png", factor: 1.00, role: "Faroles, reflejos y polen", buf: em, isEmissive: true }
+    ]
+  };
+}
+
+// ============================================================
+// BIOMA 2: Santuario del Acueducto y Polen Dorado
+// ============================================================
+function buildSantuario() {
+  const sky = new PixelBuffer();
+  sky.rect(0, 0, W, 42, R.SK[1]);
+  sky.ditherBand(42, 92, R.SK[1], R.SK[2]);
+  sky.ditherBand(92, 144, R.SK[2], R.SK[3]);
+  sky.ditherBand(144, 196, R.SK[3], R.SK[4]);
+  sky.ditherBand(196, 246, R.SK[4], R.SK[5]);
+  sky.ditherBand(246, 290, R.SK[5], R.SK[6]);
+  sky.ditherBand(290, 360, R.SK[6], R.GD[5]);
+  sky.ditherDisc(148, 120, 56, R.GD[5], 5);
+  sky.ditherDisc(148, 120, 34, R.GD[6], 10);
+  sky.disc(148, 120, 18, R.GD[6]);
+  sky.disc(148, 120, 11, R.SK[7]);
+  drawCloud(sky, 92, 92, 130, 34, R.SK[4], R.SK[6], R.GD[5], R.GD[6], 21);
+  drawCloud(sky, 338, 72, 154, 42, R.SK[3], R.SK[5], R.SK[6], R.SK[7], 22);
+  drawCloud(sky, 540, 112, 126, 36, R.SK[4], R.SK[6], R.GD[5], R.GD[6], 23);
+
+  const mtn = new PixelBuffer();
+  for (let x = 0; x < W; x++) {
+    const a = (x / W) * Math.PI * 2;
+    const hFar = 166 + Math.sin(a * 2 + 0.4) * 32 + Math.sin(a * 5 - 1.1) * 14 + Math.cos(a * 9) * 5;
+    mtn.vLine(x, Math.floor(hFar), 320, R.SK[3]);
+    if (Math.cos(a * 2 + 0.4) < -0.1) mtn.setPx(x, Math.floor(hFar), R.SK[6]);
+    const hMid = 204 + Math.cos(a * 3 + 0.8) * 24 + Math.sin(a * 6) * 11;
+    mtn.vLine(x, Math.floor(hMid), 320, R.OX[2]);
+    mtn.setPx(x, Math.floor(hMid), R.OX[4]);
+  }
+  const rx = 434, ry = 196;
+  for (let dy = -78; dy <= 78; dy++) {
+    for (let dx = -78; dx <= 78; dx++) {
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dx > 28 && dy < -28) continue;
+      if (dist >= 54 && dist <= 76) {
+        const shade = (dx + dy < -18) ? R.OX[4] : (dx + dy < 22 ? R.OX[2] : R.OX[1]);
+        mtn.setPx(rx + dx, ry + dy, shade);
+      } else if (dist >= 22 && dist < 54) {
+        const ang = Math.atan2(dy, dx);
+        if (Math.abs(Math.sin(ang * 4)) < 0.14) mtn.setPx(rx + dx, ry + dy, R.CP[2]);
+      } else if (dist < 22 && dist > 10) {
+        mtn.setPx(rx + dx, ry + dy, R.OX[3]);
+      }
+    }
+  }
+  for (let x = 0; x < W; x += 26) {
+    const a = (x / W) * Math.PI * 2;
+    const hMid = 204 + Math.cos(a * 3 + 0.8) * 24 + Math.sin(a * 6) * 11;
+    mtn.ellipse(x, hMid + 10, 14, 10, R.OX[1]);
+  }
+
+  const aqLayer = new PixelBuffer();
+  for (let i = 0; i < 10; i++) {
+    const bx = i * 64;
+    if (i === 4) {
+      aqLayer.rect(bx, 152, 16, 152, R.HC[3]);
+      aqLayer.rect(bx + 48, 152, 16, 152, R.HC[3]);
+      aqLayer.rect(bx + 16, 168, 32, 130, R.AQ[2]);
+      for (let sx = bx + 18; sx < bx + 46; sx += 5) {
+        aqLayer.vLine(sx, 168, 294, R.AQ[4]);
+        if (sx % 10 === 0) aqLayer.vLine(sx + 1, 172, 290, R.AQ[5]);
+      }
+      aqLayer.ellipse(bx + 32, 292, 28, 8, R.AQ[4]);
+      aqLayer.ellipse(bx + 30, 290, 20, 5, R.AQ[5]);
+      // Rociada fija dentro de la capa de la cascada para evitar deriva de paralaje
+      const rngSpray = mulberry32(809);
+      for (let s = 0; s < 16; s++) {
+        aqLayer.rect(264 + Math.floor(rngSpray() * 48), 280 + Math.floor(rngSpray() * 18), 2, 1, R.AQ[5]);
+      }
+      continue;
+    }
+    if (i === 8) {
+      aqLayer.rect(bx, 172, 18, 132, R.HC[3]);
+      aqLayer.vLine(bx, 172, 300, R.HC[5]);
+      drawHangingVines(aqLayer, bx, bx + 20, 172, 18, 48, 5, 505, false);
+      continue;
+    }
+    drawArchWall(aqLayer, bx, 152, 304, 64, 38, 194, R.HC[4], R.HC[6], R.HC[2], R.HC[0], R.HC[7]);
+    aqLayer.rect(bx, 146, 64, 7, R.HC[5]);
+    aqLayer.hLine(bx, bx + 63, 146, R.HC[7]);
+  }
+  drawHangingVines(aqLayer, 0, W, 152, 14, 52, 16, 511, false);
+
+  const veg = new PixelBuffer();
+  const monoPositions = [96, 392, 578];
+  for (let i = 0; i < monoPositions.length; i++) {
+    const mx = monoPositions[i];
+    const mh = i === 1 ? 102 : 84;
+    const my = 290 - mh;
+    drawMasonryBlock(veg, mx, my, 24, mh, 12, R.HC[3], R.HC[5], R.HC[1], R.HC[0], 550 + i);
+    veg.poly([[mx, my], [mx + 12, my - 16], [mx + 24, my]], R.HC[4]);
+    veg.line(mx, my, mx + 12, my - 16, R.HC[7]);
+    veg.rect(mx + 8, my + 16, 8, 2, R.GD[4]);
+    veg.rect(mx + 11, my + 18, 2, 14, R.OX[3]);
+    veg.rect(mx + 7, my + 34, 10, 2, R.GD[4]);
+    veg.rect(mx + 9, my + 42, 6, 6, R.OX[3]);
+    veg.rect(mx + 11, my + 44, 2, 2, R.GD[5]);
+  }
+  const cypresses = [26, 68, 164, 206, 336, 456, 500, 616];
+  cypresses.forEach((cx, i) => drawCypress(veg, cx, 290, 56 + (i % 3) * 18, 11 + (i % 2) * 3, 600 + i));
+  drawFoliageCluster(veg, 14, 274, 22, 630, false);
+  drawFoliageCluster(veg, 142, 276, 18, 631, false);
+  drawFoliageCluster(veg, 232, 274, 20, 632, true);
+  drawFoliageCluster(veg, 358, 272, 24, 633, false);
+  drawFoliageCluster(veg, 474, 274, 20, 634, false);
+  drawFoliageCluster(veg, 622, 272, 22, 635, false);
+
+  const fg = new PixelBuffer();
+  fg.rect(0, 282, W, 14, R.HC[4]);
+  fg.hLine(0, W - 1, 282, R.HC[7]);
+  fg.hLine(0, W - 1, 283, R.HC[6]);
+  fg.hLine(0, W - 1, 295, R.HC[0]);
+  for (let x = 0; x < W; x += 40) {
+    fg.vLine(x, 282, 295, R.HC[2]);
+    if (x % 80 === 0) {
+      fg.rect(x + 6, 282, 12, 3, R.FL[4]);
+      fg.hLine(x + 8, x + 16, 281, R.FL[5]);
+    }
+  }
+  const reflSrc = new PixelBuffer();
+  reflSrc.blitFrom(sky);
+  reflSrc.blitFrom(mtn);
+  reflSrc.blitFrom(aqLayer);
+  reflSrc.blitFrom(veg);
+  renderWaterReflection(fg, 296, 64, reflSrc, 282, 709, 148);
+  for (const [lx, ly, lr] of [[52,320,9],[146,336,11],[314,328,10],[418,342,12],[554,324,8]]) {
+    fg.ellipse(lx, ly, lr, Math.floor(lr * 0.4), R.FL[1]);
+    fg.ellipse(lx - 1, ly - 1, lr - 2, Math.floor(lr * 0.3), R.FL[4]);
+    fg.clearPx(lx + Math.floor(lr * 0.4), ly);
+    if (lr >= 11) fg.rect(lx - 1, ly - 3, 3, 2, R.GD[6]);
+  }
+
+  const em = new PixelBuffer();
+  const rng = mulberry32(808);
+  for (let i = 0; i < 64; i++) {
+    const px = Math.floor(rng() * W);
+    const py = 44 + Math.floor(rng() * 290);
+    const c = rng() < 0.35 ? R.GD[6] : (rng() < 0.7 ? R.GD[5] : R.GD[4]);
+    em.rect(px, py, rng() < 0.25 ? 2 : 1, 1, c);
+  }
+
+  return {
+    id: "santuario_acueducto",
+    name: "Santuario del Acueducto y Polen",
+    shortName: "Santuario Acueducto",
+    tag: "Valle \u00b7 Reliquias Antiguas",
+    desc: "Ruinas monumentales con reliquia circular al estilo Hyper Light Drifter y estanque espejo. El roc\u00edo vive anclado en la capa de la cascada.",
+    loopHint: "10 bah\u00edas \u00d7 64 px = 640 px",
+    groundY: 282,
+    heroX: 118,
+    layers: [
+      { file: "00_cielo.png", factor: 0.04, role: "Cielo c\u00e1lido y nubes", buf: sky, isEmissive: false },
+      { file: "01_montanas_y_reliquias.png", factor: 0.12, role: "Monta\u00f1as y reliquia turbina", buf: mtn, isEmissive: false },
+      { file: "02_acueducto_ruinas.png", factor: 0.32, role: "Acueducto roto y cascada", buf: aqLayer, isEmissive: false },
+      { file: "03_vegetacion_y_monolitos.png", factor: 0.62, role: "Monolitos y cipreses", buf: veg, isEmissive: false },
+      { file: "04_suelo_y_estanque.png", factor: 1.00, role: "Calzada y estanque espejo", buf: fg, isEmissive: false },
+      { file: "05_emissive_polen.png", factor: 1.15, role: "Polen dorado flotante", buf: em, isEmissive: true }
+    ]
+  };
+}
+
+// ============================================================
+// BIOMA 3: Boveda de Pizarra y Eco-Acumuladores (Subterraneo)
+// ============================================================
+function buildBoveda() {
+  const bg = new PixelBuffer();
+  bg.rect(0, 0, W, 68, R.SL[0]);
+  bg.ditherBand(68, 152, R.SL[0], R.SL[1]);
+  bg.ditherBand(152, 240, R.SL[1], R.SL[2]);
+  bg.ditherBand(240, 310, R.SL[2], R.EC[0]);
+  bg.ditherBand(310, 360, R.EC[0], R.SL[0]);
+  for (const vx of [112, 432]) {
+    bg.rect(vx, 0, 56, 26, R.SK[1]);
+    bg.rect(vx + 6, 0, 44, 16, R.SK[3]);
+    bg.ditherRect(vx - 8, 26, 72, 24, R.SK[0], 5);
+  }
+
+  const deepArch = new PixelBuffer();
+  for (let i = 0; i < 8; i++) {
+    drawArchWall(deepArch, i * 80, 34, 300, 80, 52, 118, R.SL[2], R.SL[3], R.SL[1], R.SL[0], R.SL[4]);
+    if (i % 2 === 1) {
+      deepArch.rect(i * 80 + 36, 0, 8, 300, R.SL[1]);
+      deepArch.vLine(i * 80 + 36, 0, 299, R.SL[3]);
+    }
+  }
+  deepArch.rect(0, 0, W, 34, R.SL[1]);
+  deepArch.hLine(0, W - 1, 34, R.SL[3]);
+
+  const tanks = new PixelBuffer();
+  const tankEm = new PixelBuffer();
+  for (let i = 0; i < 4; i++) {
+    const px = i * 160 + 48;
+    drawMasonryBlock(tanks, px, 22, 64, 278, 14, R.SL[2], R.SL[4], R.SL[1], R.SL[0], 900 + i);
+    const tx = px + 12, ty = 104, tw = 40, th = 122;
+    tanks.rect(tx - 3, ty - 8, tw + 6, th + 16, R.SL[0]);
+    for (const fy of [ty - 8, ty + 28, ty + 64, ty + 100, ty + th + 2]) {
+      tanks.rect(tx - 5, fy, tw + 10, 6, R.CP[1]);
+      tanks.hLine(tx - 5, tx + tw + 4, fy, R.CP[3]);
+      tanks.hLine(tx - 5, tx + tw + 4, fy + 5, R.CP[0]);
+    }
+    const fillTop = ty + 16 + (i % 2) * 14;
+    const drawLiquid = (target, bright) => {
+      target.rect(tx, fillTop, tw, ty + th - fillTop, R.EC[1]);
+      target.rect(tx + 4, fillTop + 2, tw - 8, ty + th - fillTop - 4, R.EC[2]);
+      target.rect(tx + 6, fillTop + 2, 12, ty + th - fillTop - 4, R.EC[3]);
+      target.vLine(tx + 8, fillTop + 4, ty + th - 6, R.EC[4]);
+      target.hLine(tx + 1, tx + tw - 2, fillTop, R.EC[4]);
+      target.vLine(tx + 20, ty + 6, ty + th - 4, R.EC[0]);
+      const rngB = mulberry32(950 + i);
+      for (let b = 0; b < 9; b++) {
+        const bx = tx + 6 + Math.floor(rngB() * (tw - 12));
+        const by = fillTop + 8 + Math.floor(rngB() * (ty + th - fillTop - 16));
+        target.rect(bx, by, b % 3 === 0 ? 3 : 2, 2, bright ? R.EC[4] : R.EC[3]);
+      }
+    };
+    drawLiquid(tanks, false);
+    drawLiquid(tankEm, true);
+    tankEm.ditherDisc(tx + 20, ty + 64, 52, R.EC[2], 4);
+    tankEm.ditherDisc(tx + 20, ty + 64, 34, R.EC[3], 6);
+    drawLiquid(tankEm, true);
+    tanks.vLine(tx - 4, fillTop, ty + th, R.EC[2]);
+    tanks.vLine(tx + tw + 3, fillTop, ty + th, R.EC[1]);
+  }
+
+  const mach = new PixelBuffer();
+  mach.rect(0, 146, W, 6, R.SL[1]);
+  mach.hLine(0, W - 1, 146, R.SL[4]);
+  for (let x = 0; x < W; x += 20) mach.vLine(x, 134, 146, R.SL[3]);
+  mach.hLine(0, W - 1, 134, R.SL[4]);
+  for (let i = 0; i < 4; i++) {
+    const x0 = i * 160 + 112;
+    mach.rect(x0, 240, 96, 8, R.CP[1]);
+    mach.hLine(x0, x0 + 95, 241, R.CP[3]);
+    mach.hLine(x0, x0 + 95, 247, R.CP[0]);
+    mach.disc(x0 + 48, 244, 7, R.CP[2]);
+    mach.disc(x0 + 48, 244, 4, R.SL[0]);
+    mach.hLine(x0 + 42, x0 + 54, 244, R.CP[4]);
+    mach.vLine(x0 + 48, 238, 250, R.CP[4]);
+  }
+  drawHangingVines(mach, 0, W, 0, 22, 92, 18, 990, true);
+  for (const sx of [20, 152, 310, 472, 608]) {
+    mach.rect(sx, 260, 10, 32, R.SL[2]);
+    mach.vLine(sx, 260, 291, R.EC[1]);
+  }
+
+  const fg = new PixelBuffer();
+  fg.rect(0, 292, W, 68, R.SL[1]);
+  fg.hLine(0, W - 1, 292, R.SL[5]);
+  fg.hLine(0, W - 1, 293, R.SL[4]);
+  for (let x = 0; x < W; x += 32) {
+    fg.vLine(x, 292, 359, R.SL[0]);
+    if (x % 160 === 64) {
+      fg.rect(x, 295, 32, 6, R.SL[0]);
+      for (let gx = x + 3; gx < x + 30; gx += 4) fg.vLine(gx, 295, 300, R.SL[3]);
+    }
+  }
+  for (let i = 0; i < 4; i++) {
+    const cx = i * 160 + 80;
+    fg.ditherRect(cx - 28, 293, 56, 4, R.EC[2], 7);
+    fg.hLine(cx - 16, cx + 16, 292, R.EC[3]);
+  }
+  const reflSrc = new PixelBuffer();
+  reflSrc.blitFrom(bg);
+  reflSrc.blitFrom(deepArch);
+  reflSrc.blitFrom(tanks);
+  reflSrc.blitFrom(mach);
+  for (let i = 0; i < 4; i++) {
+    const px = i * 160 + 50;
+    for (let y = 308; y < 342; y++) {
+      const dy = y - 308;
+      const hw = Math.floor(34 + Math.sin(dy * 0.2) * 14);
+      for (let x = px + 30 - hw; x <= px + 30 + hw; x++) {
+        const rgba = reflSrc.getRgba(x, 286 - dy * 3);
+        const lum = (0.2126 * rgba[0] + 0.7152 * rgba[1] + 0.0722 * rgba[2]) / 255;
+        fg.setPx(x, y, lum > 0.45 ? R.EC[3] : (lum > 0.28 ? R.EC[1] : R.AQ[0]));
+      }
+    }
+  }
+  fg.rect(0, 0, 22, H, R.SL[0]);
+  fg.vLine(21, 0, H - 1, R.SL[3]);
+  fg.vLine(20, 0, H - 1, R.SL[2]);
+  fg.rect(W - 22, 0, 22, H, R.SL[0]);
+  fg.vLine(W - 22, 0, H - 1, R.SL[2]);
+  fg.poly([[0,0],[96,0],[0,56]], R.SL[0]);
+  fg.poly([[W,0],[W-96,0],[W,56]], R.SL[0]);
+  fg.line(0, 56, 96, 0, R.SL[2]);
+  fg.line(W - 1, 56, W - 96, 0, R.SL[2]);
+
+  const shafts = new PixelBuffer();
+  shafts.poly([[96,0],[168,0],[350,292],[232,292]], R.SK[4], 3);
+  shafts.poly([[112,0],[150,0],[310,292],[258,292]], R.SK[6], 4);
+  shafts.poly([[418,0],[488,0],[638,292],[546,292]], R.EC[3], 3);
+  shafts.poly([[434,0],[470,0],[618,292],[574,292]], R.SK[6], 4);
+
+  return {
+    id: "boveda_eco",
+    name: "B\u00f3veda de Pizarra y Eco-Acumuladores",
+    shortName: "B\u00f3veda Subterr\u00e1nea",
+    tag: "Subterr\u00e1neo \u00b7 Bioluminiscente",
+    desc: "Profundidad por capas inspirada en Rain World y monumentalidad de Blasphemous. La emisiva 02b comparte factor 0.48 con los tanques.",
+    loopHint: "4 m\u00f3dulos \u00d7 160 px = 640 px",
+    groundY: 292,
+    heroX: 168,
+    layers: [
+      { file: "00_abismo_fondo.png", factor: 0.05, role: "Caverna y bruma inferior", buf: bg, isEmissive: false },
+      { file: "01_arcos_profundos.png", factor: 0.22, role: "Galer\u00eda de arcos", buf: deepArch, isEmissive: false },
+      { file: "02_pilares_y_tanques.png", factor: 0.48, role: "Pilares y tanques Eco", buf: tanks, isEmissive: false },
+      { file: "02b_emissive_tanques.png", factor: 0.48, role: "Brillo acoplado a tanques", buf: tankEm, isEmissive: true },
+      { file: "03_maquinaria_y_raices.png", factor: 0.78, role: "Pasarelas, v\u00e1lvulas y ra\u00edces", buf: mach, isEmissive: false },
+      { file: "04_suelo_humedo_jugable.png", factor: 1.00, role: "Suelo reflectante y pilares", buf: fg, isEmissive: false },
+      { file: "05_haces_cenitales.png", factor: 0.18, role: "Haces Bayer diagonales", buf: shafts, isEmissive: true }
+    ]
+  };
+}
+
+// ============================================================
+// BIOMA 4: Mirador de Paneles Solares y Bruma Marina
+// ============================================================
+function buildMirador() {
+  const sky = new PixelBuffer();
+  sky.rect(0, 0, W, 38, R.SK[0]);
+  sky.ditherBand(38, 86, R.SK[0], R.SK[1]);
+  sky.ditherBand(86, 130, R.SK[1], R.SK[2]);
+  sky.ditherBand(130, 170, R.SK[2], R.SK[3]);
+  sky.ditherBand(170, 206, R.SK[3], R.SK[5]);
+  sky.ditherDisc(98, 62, 46, R.SK[6], 6);
+  sky.ditherDisc(98, 62, 28, R.SK[6], 11);
+  sky.disc(98, 62, 16, R.SK[7]);
+  drawCloud(sky, 212, 82, 150, 32, R.SK[3], R.SK[5], R.SK[6], R.SK[7], 41);
+  drawCloud(sky, 470, 74, 172, 38, R.SK[3], R.SK[5], R.SK[6], R.SK[7], 42);
+  drawCloud(sky, 354, 132, 134, 28, R.SK[4], R.SK[5], R.SK[6], R.SK[7], 43);
+
+  const islands = new PixelBuffer();
+  for (let x = 0; x < W; x++) {
+    const a = (x / W) * Math.PI * 2;
+    const isl = Math.max(0, Math.sin(a * 2 - 0.5) * 32 + Math.sin(a * 5 + 0.9) * 14 - 8);
+    if (isl > 0) {
+      islands.vLine(x, Math.floor(206 - isl), 206, R.SK[2]);
+      if (Math.cos(a * 2 - 0.5) > 0.1) islands.setPx(x, Math.floor(206 - isl), R.SK[5]);
+    }
+  }
+  for (let i = 0; i < 6; i++) {
+    drawCloud(islands, i * 112 + 30, 198 + (i % 2) * 3, 108, 22, R.SK[4], R.SK[5], R.SK[6], R.SK[7], 110 + i);
+  }
+  for (const fx of [136, 466]) {
+    islands.rect(fx, 154, 4, 22, R.OX[2]);
+    islands.setPx(fx + 1, 152, R.SK[7]);
+  }
+
+  const sea = new PixelBuffer();
+  const seaSrc = new PixelBuffer();
+  seaSrc.blitFrom(sky);
+  renderWaterReflection(sea, 206, 114, seaSrc, 200, 1201, 98);
+  // Destellos de sol sobre la estela integrados en la capa del mar (factor 0.25)
+  const rngSea = mulberry32(1506);
+  for (let i = 0; i < 24; i++) {
+    const sx = 40 + Math.floor(rngSea() * 140);
+    const sy = 212 + Math.floor(rngSea() * 52);
+    sea.hLine(sx, sx + 2 + Math.floor(rngSea() * 5), sy, R.GD[6]);
+  }
+
+  const towers = new PixelBuffer();
+  const tXs = [110, 323, 536];
+  for (const tx of tXs) {
+    towers.rect(tx - 14, 260, 28, 36, R.HC[2]);
+    towers.vLine(tx - 14, 260, 295, R.HC[5]);
+    towers.rect(tx + 8, 260, 6, 36, R.HC[0]);
+    towers.hLine(tx - 20, tx + 20, 282, R.AQ[5]);
+    const tTop = 98;
+    towers.line(tx - 10, 260, tx - 3, tTop, R.CP[1]);
+    towers.line(tx + 10, 260, tx + 3, tTop, R.CP[0]);
+    towers.line(tx - 9, 260, tx - 2, tTop, R.CP[3]);
+    for (let y = 114; y < 260; y += 22) {
+      const f = (y - tTop) / (260 - tTop);
+      const hw = Math.round(3 + f * 7);
+      towers.hLine(tx - hw, tx + hw, y, R.CP[2]);
+      towers.line(tx - hw, y, tx + hw, Math.min(259, y + 22), R.CP[1]);
+      towers.line(tx + hw, y, tx - hw, Math.min(259, y + 22), R.CP[0]);
+    }
+    towers.rect(tx - 18, tTop + 10, 36, 3, R.OX[2]);
+    towers.hLine(tx - 18, tx + 17, tTop + 10, R.OX[4]);
+    towers.vLine(tx, tTop - 16, tTop, R.CP[3]);
+    towers.disc(tx, tTop - 17, 2, R.GD[5]);
+  }
+  const pairs = [[110, 323], [323, 536], [536, 110 + W]];
+  for (const [a, b] of pairs) {
+    for (let x = a; x <= b; x++) {
+      const t = (x - a) / (b - a);
+      const sag = 34 * 4 * t * (1 - t);
+      towers.setPx(x, 110 + sag, R.CP[0]);
+      towers.setPx(x, 116 + sag * 0.86, R.SL[1]);
+    }
+  }
+
+  const fg = new PixelBuffer();
+  fg.hLine(0, W - 1, 266, R.OX[3]);
+  fg.hLine(0, W - 1, 267, R.OX[1]);
+  fg.hLine(0, W - 1, 274, R.OX[2]);
+  for (let x = 0; x < W; x += 20) fg.vLine(x, 266, 282, R.OX[1]);
+  for (let x = 22; x < W; x += 128) {
+    for (let p = 0; p < 2; p++) {
+      const px = x + p * 46;
+      fg.rect(px + 6, 264, 4, 18, R.CP[1]);
+      fg.rect(px + 28, 256, 4, 26, R.CP[1]);
+      fg.poly([[px, 266], [px + 34, 244], [px + 42, 248], [px + 8, 270]], R.SP[0]);
+      fg.poly([[px + 2, 265], [px + 33, 245], [px + 39, 248], [px + 8, 268]], R.SP[2]);
+      fg.line(px + 2, 265, px + 33, 245, R.SP[4]);
+      fg.line(px + 11, 262, px + 30, 250, R.SP[3]);
+      for (let s = 1; s < 4; s++) {
+        const bx = px + Math.round(s * 8.5);
+        const by = 266 - Math.round(s * 5.2);
+        fg.line(bx, by, bx + 6, by + 3, R.SP[0]);
+      }
+      fg.line(px + 12, 259, px + 18, 262, R.SP[5]);
+      fg.setPx(px + 22, 253, R.SP[5]);
+    }
+    fg.rect(x + 96, 274, 22, 8, R.HC[3]);
+    fg.hLine(x + 96, x + 117, 274, R.HC[6]);
+    drawFoliageCluster(fg, x + 107, 270, 8, 1400 + x, false);
+  }
+  fg.rect(0, 282, W, 18, R.HC[5]);
+  fg.hLine(0, W - 1, 282, R.HC[7]);
+  fg.hLine(0, W - 1, 283, R.HC[6]);
+  for (let x = 0; x < W; x += 32) {
+    fg.vLine(x, 282, 299, R.HC[3]);
+    fg.vLine(x + 1, 283, 298, R.HC[7]);
+  }
+  drawMasonryBlock(fg, 0, 300, W, 60, 12, R.HC[2], R.HC[4], R.HC[1], R.HC[0], 1450);
+
+  // Destellos en cruz acoplados 1:1 a los paneles solares (factor 1.00)
+  const em = new PixelBuffer();
+  for (let x = 22; x < W; x += 128) {
+    for (let p = 0; p < 2; p++) {
+      const gx = x + p * 46 + 15;
+      const gy = 259;
+      em.hLine(gx - 3, gx + 3, gy, R.SP[5]);
+      em.vLine(gx, gy - 3, gy + 3, R.SP[5]);
+      em.setPx(gx, gy, R.SK[7]);
+    }
+  }
+
+  return {
+    id: "mirador_solar",
+    name: "Mirador de Paneles Solares y Mar",
+    shortName: "Mirador Solar",
+    tag: "Costa Elevada \u00b7 Horizonte",
+    desc: "Cielo abierto estilo Owlboy con alto contraste figura-fondo. Los brillos marinos viven en 02_mar_turquesa (0.25) y los destellos de panel en 05 (1.00).",
+    loopHint: "5 m\u00f3dulos \u00d7 128 px = 640 px",
+    groundY: 282,
+    heroX: 256,
+    layers: [
+      { file: "00_cielo_marino.png", factor: 0.04, role: "Cielo marino y sol", buf: sky, isEmissive: false },
+      { file: "01_islas_y_nubes.png", factor: 0.12, role: "Archipi\u00e9lago y nubes bajas", buf: islands, isEmissive: false },
+      { file: "02_mar_turquesa.png", factor: 0.25, role: "Mar abierto con estela", buf: sea, isEmissive: false },
+      { file: "03_torres_y_cables.png", factor: 0.55, role: "Pilotes, torres y cables", buf: towers, isEmissive: false },
+      { file: "04_mirador_paneles.png", factor: 1.00, role: "Pasarela y paneles solares", buf: fg, isEmissive: false },
+      { file: "05_emissive_brillos.png", factor: 1.00, role: "Destellos de paneles", buf: em, isEmissive: true }
+    ]
+  };
+}
+
+// Sprite nativo de prueba: Heroe Cronomensor (20x28 px)
+function drawHeroSprite(ctx, px, groundY, tick) {
+  const bob = Math.floor(tick / 28) % 2;
+  const flutter = Math.floor(tick / 14) % 3;
+  const x = Math.round(px);
+  const y = Math.round(groundY - 28 + bob);
+  const p = (dx, dy, col) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(x + dx, y + dy, 1, 1);
+  };
+  const r = (dx, dy, w, h, col) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(x + dx, y + dy, w, h);
+  };
+  ctx.fillStyle = "rgba(20, 21, 41, 0.45)";
+  ctx.fillRect(x + 2, groundY, 14, 2);
+  r(6, 23 - bob, 3, 5, R.CR[0]);
+  r(11, 23 - bob, 3, 5, R.CR[0]);
+  r(6, 23 - bob, 1, 4, R.CR[1]);
+  r(4, 9, 11, 14, R.CR[0]);
+  r(5, 10, 9, 12, R.CR[1]);
+  r(5, 10, 3, 10, R.CR[2]);
+  r(3, 18, 2, 5, R.CR[0]);
+  r(14, 17, 2, 6, R.CR[0]);
+  r(5, 2, 9, 8, R.CR[0]);
+  r(6, 3, 7, 6, R.CR[1]);
+  r(6, 3, 3, 2, R.CR[2]);
+  r(10, 5, 3, 3, R.CR[5]);
+  p(12, 6, R.CR[0]);
+  r(5, 9, 9, 2, R.CR[3]);
+  r(6, 9, 5, 1, R.CR[4]);
+  r(1, 10, 5, 2, R.CR[3]);
+  p(1, 10, R.CR[5]);
+  r(-3 + flutter, 11, 4, 2, R.CR[3]);
+  r(-5 + flutter, 12 + (flutter === 1 ? 1 : 0), 3, 1, R.CR[4]);
+  r(16, 6, 1, 22 - bob, R.CP[1]);
+  p(16, 4, R.GD[5]);
+  p(15, 5, R.GD[4]);
+  p(17, 5, R.GD[4]);
+  p(16, 6, R.GD[6]);
+}
+
+// Exportadores de paletas (.gpl / .pal / .hex)
+function makeGplText() {
+  const lines = [
+    "GIMP Palette",
+    "Name: HiBit_69_Solarpunk",
+    "Columns: 8",
+    "# Paleta unificada (69 colores, 11 rampas con hue shifting)"
+  ];
+  for (const c of ALL_COLORS) lines.push(`${c.r} ${c.g} ${c.b} ${c.name}`);
+  return lines.join("\n") + "\n";
+}
+
+function makePalText() {
+  const lines = ["JASC-PAL", "0100", String(ALL_COLORS.length)];
+  for (const c of ALL_COLORS) lines.push(`${c.r} ${c.g} ${c.b}`);
+  return lines.join("\r\n") + "\r\n";
+}
+
+function makeHexText() {
+  return ALL_COLORS.map(c => c.hex.slice(1).toLowerCase()).join("\n") + "\n";
+}
+
+// Constructor ZIP puro (CRC-32 IEEE + metodo STORE sin perdidas)
+const CRC_TABLE = new Uint32Array(256);
+for (let i = 0; i < 256; i++) {
+  let c = i;
+  for (let j = 0; j < 8; j++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+  CRC_TABLE[i] = c >>> 0;
+}
+
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+const TE = new TextEncoder();
+
+function buildZipBlob(files) {
+  const localParts = [];
+  const cdParts = [];
+  let offset = 0;
+  const dosDate = 0x5D98; // 2026-12-24
+
+  for (const f of files) {
+    const nb = TE.encode(f.name);
+    const data = f.bytes;
+    const crc = crc32(data);
+    const sz = data.length;
+
+    const lfh = new Uint8Array(30);
+    const lv = new DataView(lfh.buffer);
+    lv.setUint32(0, 0x04034B50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, sz, true);
+    lv.setUint32(22, sz, true);
+    lv.setUint16(26, nb.length, true);
+    lv.setUint16(28, 0, true);
+    localParts.push(lfh, nb, data);
+
+    const cdh = new Uint8Array(46);
+    const cv = new DataView(cdh.buffer);
+    cv.setUint32(0, 0x02014B50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, sz, true);
+    cv.setUint32(24, sz, true);
+    cv.setUint16(28, nb.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    cdParts.push(cdh, nb);
+
+    offset += 30 + nb.length + sz;
+  }
+
+  let cdSize = 0;
+  for (const p of cdParts) cdSize += p.length;
+
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054B50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...cdParts, eocd], { type: "application/zip" });
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function scaledCanvas(srcCanvas, scale) {
+  if (scale <= 1) return srcCanvas;
+  const c = document.createElement("canvas");
+  c.width = srcCanvas.width * scale;
+  c.height = srcCanvas.height * scale;
+  const ctx = c.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(srcCanvas, 0, 0, c.width, c.height);
+  return c;
+}
+
+function canvasToPngBytes(canvas) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => {
+      if (!blob) return reject(new Error("No se pudo generar el PNG."));
+      blob.arrayBuffer().then(ab => resolve(new Uint8Array(ab))).catch(reject);
+    }, "image/png");
+  });
+}
+
+function buildCompositeCanvas(biome) {
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = H;
+  const ctx = c.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+  for (const layer of biome.layers) ctx.drawImage(layer.canvas, 0, 0);
+  return c;
+}
+
+function makeManifest(biomes, scale) {
+  return JSON.stringify({
+    schemaVersion: 1,
+    generator: "Estudio de Fondos Hi-Bit (640x360)",
+    nativeResolution: { width: W, height: H, aspect: "16:9" },
+    exportScale: scale,
+    exportedResolution: { width: W * scale, height: H * scale },
+    tileSizeHint: 16,
+    seamlessHorizontal: true,
+    lightDirection: "top-left",
+    palette: {
+      totalColors: ALL_COLORS.length,
+      ramps: PALETTE_RAMPS.length,
+      files: [
+        "paletas/hibit_69_solarpunk.gpl",
+        "paletas/hibit_69_solarpunk.pal",
+        "paletas/hibit_69_solarpunk.hex"
+      ]
+    },
+    engineHints: {
+      godot4: {
+        stretchMode: "viewport",
+        aspect: "keep",
+        scaleMode: "integer",
+        defaultTextureFilter: "Nearest",
+        snap2dTransformsToPixel: true,
+        snap2dVerticesToPixel: true,
+        importCompress: "Lossless",
+        mipmaps: false
+      },
+      unityURP2D: {
+        filterMode: "Point (no filter)",
+        compression: "None",
+        generateMipMaps: false,
+        antiAliasing: "Disabled",
+        referenceResolution: "640x360",
+        note: "Usar PixelPerfectCamera de URP (enums gridSnapping/cropFrame); no instalar el paquete standalone Built-in."
+      },
+      phaser3: { pixelArt: true, roundPixels: true },
+      gamemaker: { interpolateColorsBetweenPixels: false }
+    },
+    biomes: biomes.map(b => ({
+      id: b.id,
+      name: b.name,
+      folder: b.id,
+      groundY: b.groundY * scale,
+      compositeFile: b.id + "/compuesto.png",
+      layers: b.layers.map(l => ({
+        file: b.id + "/" + l.file,
+        parallaxX: l.factor,
+        isEmissive: l.isEmissive,
+        seamlessX: true,
+        role: l.role
+      }))
+    }))
+  }, null, 2) + "\n";
+}
+
+function makeReadme(biomes, scale) {
+  return [
+    "ESTUDIO DE FONDOS PIXEL ART HI-BIT (640x360 NATIVO)",
+    "==================================================",
+    `Resolucion exportada: ${W * scale}x${H * scale} (escala ${scale}x sin interpolacion).`,
+    `Paleta unificada: ${ALL_COLORS.length} colores en 11 rampas (ver carpeta paletas/).`,
+    "Todas las capas se repiten horizontalmente sin costuras (bucle exacto de 640 px base).",
+    "Direccion global de luz: esquina superior izquierda.",
+    "",
+    "Escenarios incluidos:",
+    ...biomes.map(b => `- ${b.id}/ (${b.layers.length} capas + compuesto.png)`),
+    "",
+    "Notas rapidas de importacion:",
+    "- Desactiva mipmaps, compresion con perdida y filtrado bilinear/lineal.",
+    "- Usa Nearest/Point y mueve la camara en pixeles enteros.",
+    "- Emisivas acopladas al mismo parallaxX que su superficie:",
+    "  * terrazas_mediodia/05_emissive_polen.png -> 1.00 (faroles y reflejos)",
+    "  * boveda_eco/02b_emissive_tanques.png -> 0.48 (si usas Blend Mode Add, prueba opacidad 0.4-0.6)",
+    "  * mirador_solar/05_emissive_brillos.png -> 1.00 (destellos de paneles)",
+    "- En Godot/Unity, las velocidades enteras en px/s a 60 FPS (p. ej. 60 o 120) evitan tirones."
+  ].join("\n") + "\n";
+}
+
+// Estado e interfaz
+const statusEl = document.getElementById("statusBar");
+function setStatus(msg) {
+  statusEl.textContent = msg;
+}
+
+const BIOMES = [buildTerrazas(), buildSantuario(), buildBoveda(), buildMirador()];
+for (const b of BIOMES) {
+  for (const l of b.layers) {
+    l.canvas = l.buf.toCanvas();
+    l.visible = true;
+  }
+  b.compositeCanvas = buildCompositeCanvas(b);
+}
+
+let activeIdx = 0;
+let playing = true;
+let camX = 0;
+let tick = 0;
+
+const LIVE_MOTES = (() => {
+  const rng = mulberry32(4242);
+  const arr = [];
+  for (let i = 0; i < 40; i++) {
+    arr.push({ x: rng() * W, y: 40 + rng() * 260, sp: 0.15 + rng() * 0.35, ph: rng() * 6.28, sz: rng() < 0.28 ? 2 : 1 });
+  }
+  return arr;
+})();
+
+const stage = document.getElementById("stage");
+const ctx = stage.getContext("2d");
+ctx.imageSmoothingEnabled = false;
+
+const tabsEl = document.getElementById("biomeTabs");
+const layerListEl = document.getElementById("layerList");
+const palGridEl = document.getElementById("paletteGrid");
+const camSlider = document.getElementById("camSlider");
+const speedSlider = document.getElementById("speedSlider");
+const speedLabel = document.getElementById("speedLabel");
+const exportScaleEl = document.getElementById("exportScale");
+const btnPlay = document.getElementById("btnPlay");
+const chkHero = document.getElementById("chkHero");
+const chkGray = document.getElementById("chkGray");
+const chkGrid = document.getElementById("chkGrid");
+const chkEmissiveOnly = document.getElementById("chkEmissiveOnly");
+const chkPollen = document.getElementById("chkPollen");
+
+function renderTabs() {
+  tabsEl.innerHTML = "";
+  BIOMES.forEach((b, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "tab" + (idx === activeIdx ? " active" : "");
+    btn.innerHTML = `<strong>${b.shortName}</strong><span>${b.tag}</span>`;
+    btn.onclick = () => {
+      activeIdx = idx;
+      renderTabs();
+      renderBiomeInfo();
+      renderLayers();
+    };
+    tabsEl.appendChild(btn);
+  });
+}
+
+function renderBiomeInfo() {
+  const b = BIOMES[activeIdx];
+  document.getElementById("activeTitle").textContent = b.name;
+  document.getElementById("activeDesc").textContent = b.desc;
+  document.getElementById("activeLoopHint").textContent = b.loopHint;
+  document.getElementById("layerCountLabel").textContent = `${b.layers.length} capas`;
+}
+
+function renderLayers() {
+  const b = BIOMES[activeIdx];
+  layerListEl.innerHTML = "";
+  b.layers.forEach((l) => {
+    const row = document.createElement("div");
+    row.className = "layer-item" + (l.isEmissive ? " emissive" : "");
+
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    cb.checked = l.visible;
+    cb.onchange = () => { l.visible = cb.checked; };
+
+    const meta = document.createElement("div");
+    meta.className = "layer-meta";
+    const badge = l.isEmissive
+      ? `<span class="badge warm">emisiva</span>`
+      : `<span class="badge mono">${l.factor.toFixed(2)}&times;</span>`;
+    meta.innerHTML = `<strong class="mono">${l.file}${badge}</strong><span>${l.role}${l.isEmissive ? " (factor " + l.factor.toFixed(2) + "x)" : ""}</span>`;
+
+    const dl = document.createElement("button");
+    dl.className = "btn-sm";
+    dl.textContent = "PNG";
+    dl.title = `Descargar ${l.file}`;
+    dl.onclick = async () => {
+      const sc = Number(exportScaleEl.value) || 1;
+      const bytes = await canvasToPngBytes(scaledCanvas(l.canvas, sc));
+      triggerDownload(new Blob([bytes], { type: "image/png" }), `${b.id}_${l.file}`);
+      setStatus(`Descargada capa ${b.id}/${l.file} (${W * sc}x${H * sc} px).`);
+    };
+
+    row.appendChild(cb);
+    row.appendChild(meta);
+    row.appendChild(dl);
+    layerListEl.appendChild(row);
+  });
+}
+
+function renderPalette() {
+  palGridEl.innerHTML = "";
+  for (const ramp of PALETTE_RAMPS) {
+    const box = document.createElement("div");
+    box.className = "ramp-box";
+    box.innerHTML = `<div class="ramp-title"><strong class="mono">${ramp.name} (${ramp.cols.length})</strong><span>${ramp.role}</span></div>`;
+    const swWrap = document.createElement("div");
+    swWrap.className = "swatches";
+    ramp.cols.forEach((hex, idx) => {
+      const sw = document.createElement("button");
+      sw.className = "swatch";
+      sw.style.background = hex;
+      sw.title = `${ramp.name}_${idx} ${hex}`;
+      sw.onclick = () => {
+        const rgb = getRgb(hex);
+        const info = `${ramp.name}_${idx} | ${hex} | RGB(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+        document.getElementById("swatchInfo").textContent = info;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hex).then(() => setStatus(`Color copiado: ${hex}`)).catch(() => {});
+        }
+      };
+      swWrap.appendChild(sw);
+    });
+    box.appendChild(swWrap);
+    palGridEl.appendChild(box);
+  }
+}
+
+function drawFrame() {
+  const b = BIOMES[activeIdx];
+  const speed = Number(speedSlider.value) || 0;
+  if (playing && speed > 0) {
+    camX = (camX + speed) % W;
+    camSlider.value = String(Math.floor(camX));
+  }
+  tick++;
+
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = chkEmissiveOnly.checked ? "#090d12" : "#0f3e4e";
+  ctx.fillRect(0, 0, W, H);
+
+  for (const layer of b.layers) {
+    if (!layer.visible) continue;
+    if (chkEmissiveOnly.checked && !layer.isEmissive) continue;
+    const shift = ((Math.round(camX * layer.factor) % W) + W) % W;
+    ctx.drawImage(layer.canvas, -shift, 0);
+    if (shift > 0) ctx.drawImage(layer.canvas, W - shift, 0);
+  }
+
+  if (chkPollen.checked && !chkEmissiveOnly.checked) {
+    ctx.fillStyle = b.id === "boveda_eco" ? R.EC[3] : R.GD[5];
+    for (const m of LIVE_MOTES) {
+      const mx = Math.round(((m.x - camX * 0.85 + tick * m.sp * 0.6) % W + W) % W);
+      const my = Math.round(m.y + Math.sin(tick * 0.04 + m.ph) * 4);
+      ctx.fillRect(mx, my, m.sz, m.sz);
+    }
+  }
+
+  if (chkHero.checked && !chkEmissiveOnly.checked) {
+    drawHeroSprite(ctx, b.heroX, b.groundY, tick);
+  }
+
+  if (chkGray.checked) {
+    const img = ctx.getImageData(0, 0, W, H);
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const y = Math.round(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]);
+      d[i] = y; d[i + 1] = y; d[i + 2] = y;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  if (chkGrid.checked) {
+    ctx.fillStyle = "rgba(255, 253, 242, 0.22)";
+    for (let x = 0; x < W; x += 16) ctx.fillRect(x, 0, 1, H);
+    for (let y = 0; y < H; y += 16) ctx.fillRect(0, y, W, 1);
+  }
+
+  document.getElementById("camReadout").textContent = `camX: ${Math.round(camX)} px | bucle 640 px`;
+  requestAnimationFrame(drawFrame);
+}
+
+btnPlay.onclick = () => {
+  playing = !playing;
+  btnPlay.textContent = playing ? "Pausar" : "Reproducir";
+};
+speedSlider.oninput = () => {
+  speedLabel.textContent = `${speedSlider.value} px/f`;
+};
+camSlider.oninput = () => {
+  playing = false;
+  btnPlay.textContent = "Reproducir";
+  camX = Number(camSlider.value) || 0;
+};
+
+document.getElementById("btnPalGpl").onclick = () => {
+  triggerDownload(new Blob([makeGplText()], { type: "text/plain" }), "hibit_69_solarpunk.gpl");
+  setStatus("Descargada paleta GIMP/Aseprite: hibit_69_solarpunk.gpl");
+};
+document.getElementById("btnPalPal").onclick = () => {
+  triggerDownload(new Blob([makePalText()], { type: "text/plain" }), "hibit_69_solarpunk.pal");
+  setStatus("Descargada paleta JASC-PAL: hibit_69_solarpunk.pal");
+};
+document.getElementById("btnPalHex").onclick = () => {
+  triggerDownload(new Blob([makeHexText()], { type: "text/plain" }), "hibit_69_solarpunk.hex");
+  setStatus("Descargada paleta Lospec: hibit_69_solarpunk.hex");
+};
+
+document.getElementById("btnDownloadPng").onclick = async () => {
+  const b = BIOMES[activeIdx];
+  const sc = Number(exportScaleEl.value) || 1;
+  const bytes = await canvasToPngBytes(scaledCanvas(b.compositeCanvas, sc));
+  triggerDownload(new Blob([bytes], { type: "image/png" }), `${b.id}_${W * sc}x${H * sc}.png`);
+  setStatus(`Descargado ${b.id}_${W * sc}x${H * sc}.png`);
+};
+
+async function exportZip(targetBiomes, zipName, triggerBtn) {
+  const prev = triggerBtn.textContent;
+  triggerBtn.disabled = true;
+  triggerBtn.textContent = "Generando ZIP...";
+  try {
+    const sc = Number(exportScaleEl.value) || 1;
+    const files = [];
+    for (const b of targetBiomes) {
+      for (const l of b.layers) {
+        const bytes = await canvasToPngBytes(scaledCanvas(l.canvas, sc));
+        files.push({ name: `${b.id}/${l.file}`, bytes });
+      }
+      const compBytes = await canvasToPngBytes(scaledCanvas(b.compositeCanvas, sc));
+      files.push({ name: `${b.id}/compuesto.png`, bytes: compBytes });
+    }
+    files.push({ name: "paletas/hibit_69_solarpunk.gpl", bytes: TE.encode(makeGplText()) });
+    files.push({ name: "paletas/hibit_69_solarpunk.pal", bytes: TE.encode(makePalText()) });
+    files.push({ name: "paletas/hibit_69_solarpunk.hex", bytes: TE.encode(makeHexText()) });
+    files.push({ name: "manifest.json", bytes: TE.encode(makeManifest(targetBiomes, sc)) });
+    files.push({ name: "LEEME.txt", bytes: TE.encode(makeReadme(targetBiomes, sc)) });
+
+    const blob = buildZipBlob(files);
+    triggerDownload(blob, zipName);
+    setStatus(`ZIP listo: ${zipName} (${files.length} archivos, escala ${sc}x, ${(blob.size / 1024).toFixed(1)} KB).`);
+  } catch (err) {
+    setStatus("Error al generar ZIP: " + (err && err.message ? err.message : String(err)));
+  } finally {
+    triggerBtn.disabled = false;
+    triggerBtn.textContent = prev;
+  }
+}
+
+document.getElementById("btnDownloadBiome").onclick = function() {
+  const b = BIOMES[activeIdx];
+  const sc = Number(exportScaleEl.value) || 1;
+  exportZip([b], `${b.id}_${W * sc}x${H * sc}.zip`, this);
+};
+
+document.getElementById("btnDownloadAll").onclick = function() {
+  const sc = Number(exportScaleEl.value) || 1;
+  exportZip(BIOMES, `fondos_hibit_pack_completo_${W * sc}x${H * sc}.zip`, this);
+};
+
+renderTabs();
+renderBiomeInfo();
+renderLayers();
+renderPalette();
+requestAnimationFrame(drawFrame);
+</script>
+</body>
+</html>
